@@ -85,6 +85,17 @@ Compare `U_eff` on the `BARE` points against the professionals' 0.293 and on the
 
 The vertical profile is the more interesting output. Plot `U_eff` against height and you have this house's own version of the depth-dependent below-grade U that Manual J tabulates — which is also the data any future grade-line support in Eldr would calibrate against.
 
+## Continuous sensors (parked design)
+
+Hand readings carry the ±10% film-resistance limit above. Continuous sampling removes most of it: probe noise of ±0.5 °C averages away, and fitting resistance and thermal mass to weeks of outdoor swings is what makes a below-grade U defensible. Not built; this is the design to pick up.
+
+Smart-home sensors measure air, not surfaces. Wall U-values need contact probes.
+
+- **Wall strips:** DS18B20 1-Wire probes at the point ladder above (12–84 in), read by an ESP32 on ESPHome `one_wire` with a ~4.7 kΩ pull-up. Address probes by hardware address, since index order changes when probes are added. Two strips: bare cinder block and the R-11 section, placed per [the strip rules](#where-to-put-a-permanent-strip).
+- **Air and humidity:** Sensirion SHT3x/SHT4x over I²C, or Zigbee pucks where convenience beats precision. Pair them with the strip heights, per the stratification note above.
+- **CO2 tracer decay:** gives ACH directly, and validates the blower-door 0.68. Use true CO2 sensors only (Sensirion SCD4x, Senseair S8, MH-Z19), never VOC "eCO2" parts such as the SGP30.
+- **Back end:** ESPHome's `prometheus` component exposes `/metrics`; Heimdall's Prometheus scrapes it like any other target, and Grafana graphs it.
+
 ## What the readings so far show
 
 The 2026-08-14 session settled a modelling question that had been open. Bottom of joists measured **84 in** above the slab; bottom of subfloor **92 in**. So the basement's *clear* height is 7.00 ft and its floor-to-floor height is about 7.7 ft — and the model carries both: the Basement level height is 7.00 ft (correct for air volume) while its walls are drawn 8.00 ft (correct in kind for conduction area, over by ~3 in). Both numbers are right for their own purpose; this is not the error it looked like.

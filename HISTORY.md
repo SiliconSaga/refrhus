@@ -150,7 +150,8 @@ exterior wall of thickness `t` on a level above has its centerline at
 
 Two consequences follow, and both are easy to get backwards:
 
-- The wall thicknesses **differ by level** (8″ block, 7″ framed), so aligning
+- The wall thicknesses **differ by level** (8″ block, 7″ framed; interior walls
+  are 5″), so aligning
   *centerlines* across levels is wrong by 0.5″ and aligning *inner* faces is wrong
   by 1.5″. Only the outer faces coincide.
 - The rule may run a siding-thickness shy of exact, since siding usually laps the
@@ -195,7 +196,8 @@ line runs N 48°05′ W, so a front elevation square to the street faces roughly
 **S 42° W** — which is the source of the "front faces roughly southwest" claim used
 in the window and solar-gain reasoning. Anything that re-derives orientation should
 reconcile against this rather than against the floor plan, which is not to scale and
-carries no true north at all.
+carries no true north at all. The model's compass carries it as
+`northDirection` = **5.5517 rad (~318°)**: plan-north is not true north.
 
 **Not recorded, deliberately:** the street address, deed book reference, tax lot and
 block, title file number and surveyor details that accompanied these bearings. None

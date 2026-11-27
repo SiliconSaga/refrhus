@@ -192,3 +192,9 @@ Practicalities:
 This matters more than any other caveat, because **the second-unit argument will be decided on static pressure**. Going in with an acknowledged gap is far stronger than being caught with an optimistic number — and it invites the contractor to supply the fitting counts, which is work they are better placed to do anyway.
 
 Two other honest notes already written into the documents and worth keeping visible: the second-floor loads are deliberately conservative (ceiling area modelled at 984 ft² against the professionals' 1,547), and the biases applied to the airflow are stated rather than buried.
+
+## What carried the argument
+
+Not simulation. EnergyPlus, airflow and CFD were planned and never needed. What persuaded was ordinary ACCA-shaped material a contractor can check: per-room Manual J, a register schedule, a generated parts list, and an explicit account of where the model is wrong and by how much. **Legibility beat sophistication**, and the honest-caveats section did more than any figure.
+
+Both deciding points were geometry: a chase inside the thermal envelope dissolves the knee-wall-attic loss objection, and per-room loads make "no south registers" falsifiable.
