@@ -282,7 +282,8 @@ exterior wall of thickness <code class="language-plaintext highlighter-rouge">t<
 <p>Two consequences follow, and both are easy to get backwards:</p>
 
 <ul>
-  <li>The wall thicknesses <strong>differ by level</strong> (8″ block, 7″ framed), so aligning
+  <li>The wall thicknesses <strong>differ by level</strong> (8″ block, 7″ framed; interior walls
+are 5″), so aligning
 <em>centerlines</em> across levels is wrong by 0.5″ and aligning <em>inner</em> faces is wrong
 by 1.5″. Only the outer faces coincide.</li>
   <li>The rule may run a siding-thickness shy of exact, since siding usually laps the
@@ -355,7 +356,8 @@ line runs N 48°05′ W, so a front elevation square to the street faces roughly
 <strong>S 42° W</strong> — which is the source of the “front faces roughly southwest” claim used
 in the window and solar-gain reasoning. Anything that re-derives orientation should
 reconcile against this rather than against the floor plan, which is not to scale and
-carries no true north at all.</p>
+carries no true north at all. The model’s compass carries it as
+<code class="language-plaintext highlighter-rouge">northDirection</code> = <strong>5.5517 rad (~318°)</strong>: plan-north is not true north.</p>
 
 <p><strong>Not recorded, deliberately:</strong> the street address, deed book reference, tax lot and
 block, title file number and surveyor details that accompanied these bearings. None
