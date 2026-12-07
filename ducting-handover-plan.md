@@ -38,7 +38,9 @@ Vocabulary: `[rect]` · `[spiral]` · `[dwspiral]` (double-wall) · `[oval]` · 
 
 **Defaults, so most objects need no tag at all:** a box is `[rect]`, and **a cylinder is `[dwspiral]`**. Only the exceptions get written down — squeeze a dimension and add `[oval]` where oval earns its place.
 
-Every cylinder in the model is in the basement, and every basement *supply* needs insulation against condensation anyway. That leaves exactly one return run that could be plain spiral — not worth a second product line. One round part, ordered one way.
+Every cylinder in the model is in the basement, and every basement *supply* needs insulation against condensation anyway. That leaves exactly one return run that could be plain spiral — originally judged not worth a second product line.
+
+**That simplification has since been reversed for ordering.** Double-wall turned out to be a per-piece custom order, while plain spiral can be bought sooner, so the round return is now expected to be plain single-wall spiral, bought separately and ahead of the double-wall. The model default is unchanged — an untagged cylinder still reads `[dwspiral]` — and the [leg-by-leg table](ducting-parts-list.md#round-duct-leg-by-leg) marks the return legs *(can be uninsulated)*.
 
 **The explicit `[dwspiral]` tags on the supply runs stay**, even though the default now covers them, because they carry a distinction the default cannot: on a supply, double-wall is **required**; on the return it is merely **convenient**. If cost ever forces the question, the tagged runs are the ones that cannot change.
 
@@ -54,7 +56,7 @@ Every cylinder in the model is in the basement, and every basement *supply* need
 |---|---|
 | Supply, **exposed** (basement feature runs) | **`[dwspiral]`** — insulation inside the shell keeps the outer surface warm |
 | Supply, concealed (joist bays, cabinet) | `[rect]` / `[spiral]` with external wrap |
-| All returns | plain for *condensation* purposes — but a round return still orders as `[dwspiral]`, since one round part ordered one way beats a second product line for a single run |
+| All returns | plain for *condensation* purposes — a round return can be plain single-wall spiral, ordered separately from the custom double-wall |
 | Returns in the knee-wall attic | plain; the blown insulation around them *is* the insulation |
 
 Why names rather than `<property>` elements: properties need `tag.py`, which currently handles only walls and rooms, and furniture already has an editable name. The bracket is self-validating in the same way the assembly tags are — a token without a known keyword is just text.

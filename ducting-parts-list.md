@@ -22,11 +22,11 @@ Lengths are centre-line and **do not deduct for fittings**, so they run long at 
 | Supply branch for main bed west | Main | 1 | 4x10 | rect | 7.0 ft | 0 |
 | Supply branch for office east | Basement, basement-main-transition | 5 | 8″ round / 8x8 / 4x10 | dwspiral / rect | 27.4 ft | 2 |
 | Supply branch for office west | Main | 1 | 8x8 | rect | 3.1 ft | 0 |
-| Supply branch for play room east | Basement | 2 | 5″ round / 4x10 | dwspiral / rect | 14.6 ft | 0 |
+| Supply branch for play room east | Basement | 2 | 6″ round / 4x10 | dwspiral / rect | 14.7 ft | 0 |
 | Supply branch for play room south | 2nd floor | 2 | 6x10 | rect | 9.7 ft | 1 |
 | Supply branch for west kitchen and west basement | Basement | 4 | 8″ round / 4x10 | dwspiral / rect | 23.0 ft | 3 |
 | Supply branch for west living room | Basement | 2 | 6″ round / 4x10 | dwspiral / rect | 8.7 ft | 1 |
-| Supply branch for west living room and future mud room | Basement | 2 | 8″ round | dwspiral | 16.7 ft | 1 |
+| Supply branch for west living room and future mud room | Basement | 2 | 9″ round | dwspiral | 16.7 ft | 1 |
 | Supply plenum | Basement | 1 | 12x20 | rect | 2.0 ft | 0 |
 | FUTURE supply branch for mud room *(future)* | Basement | 3 | 6″ round | dwspiral | 6.5 ft | 2 |
 
@@ -82,6 +82,8 @@ Future runs excluded. Round sizes are **airway** — confirm whether a supplier 
 
 ### Where the round duct comes from
 
+**Only the supply legs need it.** The summary below prints every round run as `dwspiral` because that is the model's default for a cylinder, but the round return run carries room-temperature air and can be plain single-wall spiral — a separate, earlier purchase. [The leg-by-leg table](#round-duct-leg-by-leg) marks which is which.
+
 Double-wall spiral is fabricator-made rather than a stocked wholesale item, and two shops within reach of the house make it. Both confirmed from their own published pages; neither has been quoted.
 
 | | Location | Round capability |
@@ -93,30 +95,29 @@ Fairfield is the near one and covers every size on this job. Andover is the larg
 
 **The question to settle on the first call is inner versus outer diameter.** Everything above is sized by *airway*, and on double-wall the insulation sits inside the shell — so a supplier quoting outer diameter delivers roughly two inches less airway than the schedule assumes, on every round run at once.
 
-Two smaller things worth raising at the same time: this job totals under 100 ft of round across four diameters, which is a small order for a commercial shop and may run into a minimum; and **9″ is the least common of the four sizes** here, so it is the one most likely to be a special run rather than something on the rack.
+Two smaller things worth raising at the same time: this job totals under 100 ft of round across 3 diameters, which is a small order for a commercial shop and may run into a minimum; and **9″ is the least common size** here, so it is the one most likely to be a special run rather than something on the rack.
 
 **An `oval` section is the box it must fit inside, not its airway.** A flat oval turns each corner into a semicircular end, so a run listed 14x18 carries about 210 in² against the 252 the two numbers multiply to — roughly 20% less on every oval run here. The box is what is printed because the box is what has to clear the framing; size the airflow off the airway.
 
 | Section | Material | Linear feet |
 |---|---|---:|
-| 8″ round | dwspiral | 71.7 |
+| 8″ round | dwspiral | 55.1 |
 | 6x10 | rect | 52.9 |
 | 4x10 | rect | 37.8 |
+| 9″ round | dwspiral | 32.8 |
 | 4x8 | rect | 24.4 |
 | 9x9 | rect | 20.0 |
 | 8x8 | rect | 20.0 |
 | 8x8 | oval | 16.3 |
-| 9″ round | dwspiral | 16.2 |
 | 12x20 | rect | 12.0 |
 | 12x12 | rect | 11.3 |
+| 6″ round | dwspiral | 10.3 |
 | 11x11 | rect | 8.3 |
 | 8x16 | rect | 8.2 |
 | 14x18 | oval | 6.8 |
-| 6″ round | dwspiral | 6.7 |
 | 6x8 | rect | 5.5 |
 | 8x10 | rect | 4.8 |
 | 12x16 | rect | 4.0 |
-| 5″ round | dwspiral | 3.6 |
 | 6x14 | oval | 2.7 |
 | 11x16 | rect | 2.6 |
 | 6x7 | rect | 2.4 |
@@ -124,7 +125,40 @@ Two smaller things worth raising at the same time: this job totals under 100 ft 
 | 5x8 | rect | 1.7 |
 | 4x7 | rect | 1.4 |
 | 4x9 | rect | 1.3 |
-| **Total** | | **344.4** |
+| **Total** | | **344.5** |
+
+### Round duct, leg by leg
+
+One row per drawn piece, because the shop makes each one to order. **Diameter is airway** — the inside of the inner wall — and every length is the drawn centre-line length **rounded up to the whole inch**, which still runs through the elbows at each end. Have whoever supplies the fittings take off their allowance before these become cut lengths; ordered as printed, each piece arrives long and is trimmed on site.
+
+**This is two orders, not one.** Supply legs need double-wall against condensation and are the custom order. Return legs carry room-temperature air and never sweat, so those marked *(can be uninsulated)* can be plain single-wall spiral, bought separately and sooner. Legs marked *(could defer install)* belong to a *FUTURE* run for a space not yet built; they are listed so they can be made in the same custom order and hung later. *Leg* is the segment's number within its run, as in the object's name in the model.
+
+| Dia. | Run | Leg | Side | Lie | Length |
+|:-:|---|:-:|:-:|:-:|---:|
+| 9″ | SW return trunk (can be uninsulated) | 2 | return | vertical | 5′ 8″ |
+| 9″ | SW return trunk (can be uninsulated) | 3 | return | horizontal | 3′ 0″ |
+| 9″ | SW return trunk (can be uninsulated) | 4 | return | horizontal | 7′ 6″ |
+| 9″ | Supply branch for west living room and future mud room | 1 | supply | vertical | 4′ 8″ |
+| 9″ | Supply branch for west living room and future mud room | 2 | supply | horizontal | 12′ 0″ |
+| **9″** | **5 pieces** | | | | **32′ 10″** |
+| 8″ | Supply branch for little kids room | 1 | supply | horizontal | 2′ 8″ |
+| 8″ | Supply branch for little kids room | 2 | supply | horizontal | 9′ 0″ |
+| 8″ | Supply branch for main bed north and basement east | 1 | supply | sloped | 3′ 4″ |
+| 8″ | Supply branch for main bed north and basement east | 2 | supply | horizontal | 5′ 10″ |
+| 8″ | Supply branch for office east | 1 | supply | horizontal | 2′ 8″ |
+| 8″ | Supply branch for office east | 2 | supply | horizontal | 10′ 7″ |
+| 8″ | Supply branch for west kitchen and west basement | 1 | supply | vertical | 4′ 8″ |
+| 8″ | Supply branch for west kitchen and west basement | 2 | supply | horizontal | 10′ 0″ |
+| 8″ | Supply branch for west kitchen and west basement | 3 | supply | horizontal | 6′ 4″ |
+| **8″** | **9 pieces** | | | | **55′ 1″** |
+| 6″ | Supply branch for play room east | 1 | supply | sloped | 3′ 8″ |
+| 6″ | Supply branch for west living room | 1 | supply | horizontal | 6′ 8″ |
+| 6″ | FUTURE supply branch for mud room (could defer install) | 1 | supply | horizontal | 2′ 6″ |
+| 6″ | FUTURE supply branch for mud room (could defer install) | 2 | supply | horizontal | 2′ 6″ |
+| 6″ | FUTURE supply branch for mud room (could defer install) | 3 | supply | horizontal | 1′ 6″ |
+| **6″** | **5 pieces** | | | | **16′ 10″** |
+
+19 pieces, 104′ 9″ in all. 3 pieces (16′ 2″) are return legs that can be plain spiral, leaving 16 pieces (88′ 7″) of double-wall. 3 pieces (6′ 6″) are future legs, which the materials summary and cost figures on this page leave out. Rounding up and those future legs are why the subtotals here run a little higher than the summary's. The longest piece is 12′ 0″, so nothing approaches a 20 ft fabrication limit or needs a field joint mid-leg.
 
 ## Cost — planning grade only
 
@@ -132,13 +166,13 @@ Two smaller things worth raising at the same time: this job totals under 100 ft 
 
 | Item | Quantity | Low | High |
 |---|---:|---:|---:|
-| Round duct, double-wall spiral | 98 ft | $1,178 | $2,944 |
+| Round duct, double-wall spiral | 98 ft | $1,179 | $2,947 |
 | Rectangular and oval, fabricated | 246 ft | $2,463 | $6,156 |
 | Supply registers | 15 | $225 | $900 |
 | Return grilles | 8 | $200 | $800 |
 | Balancing dampers | 20 | $500 | $1,200 |
-| Duct only | | $3,640 | $9,100 |
-| **Subtotal — duct, trim and dampers** | | **$4,565** | **$12,000** |
+| Duct only | | $3,641 | $9,103 |
+| **Subtotal — duct, trim and dampers** | | **$4,566** | **$12,003** |
 
 **All figures are pre-incentive.** No rebate, tax credit or utility programme is netted off anywhere in this document. Incentives change by year, by model and by jurisdiction, and a quote that quietly assumes one is a quote that cannot be compared against another.
 
@@ -185,14 +219,14 @@ The Bosch IDS Ultra is the candidate on file. Treat both rows as placeholders un
 
 | | Low | High |
 |---|---:|---:|
-| Ductwork, straight runs | $3,640 | $9,100 |
-| Fittings allowance (25–40% of duct) | $910 | $3,640 |
+| Ductwork, straight runs | $3,641 | $9,103 |
+| Fittings allowance (25–40% of duct) | $910 | $3,641 |
 | Registers, grilles, dampers | $925 | $2,900 |
 | Equipment, 4-ton | $5,500 | $10,500 |
 | Filtration, UV, humidity | $1,200 | $3,000 |
-| **Total, pre-incentive** | **$12,175** | **$29,140** |
+| **Total, pre-incentive** | **$12,177** | **$29,145** |
 
-**Centre of mass is around $20,658**, and the upper band is what you get if every constrained thing turns out to be the hard version — duct fished through finished walls rather than run through open joists, the kitchen cabinetry modified rather than worked around, the high-end UV rather than coil lamps. A realistic landing spot sits below the top of the range rather than at it.
+**Centre of mass is around $20,661**, and the upper band is what you get if every constrained thing turns out to be the hard version — duct fished through finished walls rather than run through open joists, the kitchen cabinetry modified rather than worked around, the high-end UV rather than coil lamps. A realistic landing spot sits below the top of the range rather than at it.
 
 **Pre-incentive throughout.** Nothing here is netted against a rebate, credit or utility programme, so it can be compared against a quote line for line — and whatever incentives apply come off afterwards rather than being baked into a number nobody can reconcile.
 
