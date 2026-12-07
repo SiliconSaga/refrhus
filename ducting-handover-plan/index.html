@@ -141,7 +141,9 @@ Ducting: North supply trunk 4 [rect]
 
 <p><strong>Defaults, so most objects need no tag at all:</strong> a box is <code class="language-plaintext highlighter-rouge">[rect]</code>, and <strong>a cylinder is <code class="language-plaintext highlighter-rouge">[dwspiral]</code></strong>. Only the exceptions get written down — squeeze a dimension and add <code class="language-plaintext highlighter-rouge">[oval]</code> where oval earns its place.</p>
 
-<p>Every cylinder in the model is in the basement, and every basement <em>supply</em> needs insulation against condensation anyway. That leaves exactly one return run that could be plain spiral — not worth a second product line. One round part, ordered one way.</p>
+<p>Every cylinder in the model is in the basement, and every basement <em>supply</em> needs insulation against condensation anyway. That leaves exactly one return run that could be plain spiral — originally judged not worth a second product line.</p>
+
+<p><strong>That simplification has since been reversed for ordering.</strong> Double-wall turned out to be a per-piece custom order, while plain spiral can be bought sooner, so the round return is now expected to be plain single-wall spiral, bought separately and ahead of the double-wall. The model default is unchanged — an untagged cylinder still reads <code class="language-plaintext highlighter-rouge">[dwspiral]</code> — and the <a href="/refrhus/ducting-parts-list/#round-duct-leg-by-leg">leg-by-leg table</a> marks the return legs <em>(can be uninsulated)</em>.</p>
 
 <p><strong>The explicit <code class="language-plaintext highlighter-rouge">[dwspiral]</code> tags on the supply runs stay</strong>, even though the default now covers them, because they carry a distinction the default cannot: on a supply, double-wall is <strong>required</strong>; on the return it is merely <strong>convenient</strong>. If cost ever forces the question, the tagged runs are the ones that cannot change.</p>
 
@@ -171,7 +173,7 @@ Ducting: North supply trunk 4 [rect]
     </tr>
     <tr>
       <td>All returns</td>
-      <td>plain for <em>condensation</em> purposes — but a round return still orders as <code class="language-plaintext highlighter-rouge">[dwspiral]</code>, since one round part ordered one way beats a second product line for a single run</td>
+      <td>plain for <em>condensation</em> purposes — a round return can be plain single-wall spiral, ordered separately from the custom double-wall</td>
     </tr>
     <tr>
       <td>Returns in the knee-wall attic</td>
