@@ -82,7 +82,9 @@ for f in root.iter("pieceOfFurniture"):
         ducts.append(dict(name=bare, stem=re.sub(r"\s+\d+$", "", bare), level=lvl,
                           shape=shape, length=dims[2], section=(dims[0], dims[1]),
                           material=tag or DEFAULT_MATERIAL[shape],
-                          axis=axis_of(f), future=future,
+                          axis=axis_of(f), future=future, tagged=bool(tag),
+                          # A cylinder stands upright until pitched or rolled over.
+                          tilt=math.degrees(abs(float(f.get("pitch") or f.get("roll") or 0))) % 180,
                           ordinal=int(re.search(r"(\d+)$", bare).group(1))
                           if re.search(r"(\d+)$", bare) else 1))
 
@@ -183,6 +185,11 @@ w("Future runs excluded. Round sizes are **airway** — confirm whether a suppli
 w("")
 w("### Where the round duct comes from")
 w("")
+w("**Only the supply legs need it.** The summary below prints every round run as "
+  "`dwspiral` because that is the model's default for a cylinder, but the round return "
+  "run carries room-temperature air and can be plain single-wall spiral — a separate, "
+  "earlier purchase. [The leg-by-leg table](#round-duct-leg-by-leg) marks which is which.")
+w("")
 w("Double-wall spiral is fabricator-made rather than a stocked wholesale item, and "
   "two shops within reach of the house make it. Both confirmed from their own "
   "published pages; neither has been quoted.")
@@ -206,9 +213,10 @@ w("**The question to settle on the first call is inner versus outer diameter.** 
   "inside the shell — so a supplier quoting outer diameter delivers roughly two "
   "inches less airway than the schedule assumes, on every round run at once.")
 w("")
+n_dia = len({s for (s, mat) in tally if "round" in s})
 w("Two smaller things worth raising at the same time: this job totals under 100 ft "
-  "of round across four diameters, which is a small order for a commercial shop and "
-  "may run into a minimum; and **9″ is the least common of the four sizes** here, so "
+  f"of round across {n_dia} diameters, which is a small order for a commercial shop and "
+  "may run into a minimum; and **9″ is the least common size** here, so "
   "it is the one most likely to be a special run rather than something on the rack.")
 w("")
 w("**An `oval` section is the box it must fit inside, not its airway.** A flat oval "
@@ -223,6 +231,97 @@ for (s, mat), ln in sorted(tally.items(), key=lambda kv: -kv[1]):
     w(f"| {s} | {mat} | {ln / 12:.1f} |")
 w(f'| **Total** | | **{sum(tally.values()) / 12:.1f}** |')
 w("")
+
+# --- Double-wall spiral, one row per drawn leg ------------------------------
+# The shop makes each piece to order, so the unit it needs is the leg — not the
+# run, and not the linear-foot total above.
+def up(d):
+    """Order length in whole inches, rounded up — a long piece trims, a short one does not."""
+    return math.ceil(d["length"] - 1e-6)
+
+
+def ft_in(inches):
+    return f"{inches // 12}′ {inches % 12}″"
+
+
+def lie(d):
+    if d["tilt"] < 1 or d["tilt"] > 179:
+        return "vertical"
+    return "horizontal" if abs(d["tilt"] - 90) < 1 else "sloped"
+
+
+spiral = sorted((d for d in ducts if d["material"] == "dwspiral"),
+                key=lambda d: (-round(d["section"][1]), d["future"], d["stem"], d["ordinal"]))
+future_spiral = [d for d in spiral if d["future"]]
+odd =[d for d in spiral if abs(d["section"][1] - round(d["section"][1])) > 0.05]
+
+w("### Round duct, leg by leg")
+w("")
+w("One row per drawn piece, because the shop makes each one to order. **Diameter is "
+  "airway** — the inside of the inner wall — and every length is the drawn centre-line "
+  "length **rounded up to the whole inch**, which still runs through the elbows at "
+  "each end. Have whoever supplies the fittings take off their allowance before these "
+  "become cut lengths; ordered as printed, each piece arrives long and is trimmed on site.")
+w("")
+w("**This is two orders, not one.** Supply legs need double-wall against condensation "
+  "and are the custom order. Return legs carry room-temperature air and never sweat, so "
+  "those marked *(can be uninsulated)* can be plain single-wall spiral, bought "
+  "separately and sooner. Legs marked *(could defer install)* belong to a *FUTURE* run "
+  "for a space not yet built; they are listed so they can be made in the same custom "
+  "order and hung later. *Leg* is the segment's number within its run, as in the "
+  "object's name in the model.")
+w("")
+w("| Dia. | Run | Leg | Side | Lie | Length |")
+w("|:-:|---|:-:|:-:|:-:|---:|")
+
+
+def is_return(d):
+    return "return" in d["stem"].lower()
+
+
+def pieces(n):
+    return f'{n} piece{"s" if n != 1 else ""}'
+
+
+for dia in sorted({round(d["section"][1]) for d in spiral}, reverse=True):
+    group = [d for d in spiral if round(d["section"][1]) == dia]
+    for d in group:
+        mark = " \\*" if d in odd else ""
+        notes = (["(can be uninsulated)"] if is_return(d) else []) + \
+                (["(could defer install)"] if d["future"] else [])
+        w(f'| {dia}″{mark} | {" ".join([d["stem"]] + notes)} | {d["ordinal"]} | '
+          f'{"return" if is_return(d) else "supply"} | {lie(d)} | {ft_in(up(d))} |')
+    w(f'| **{dia}″** | **{pieces(len(group))}** | | | | '
+      f'**{ft_in(sum(up(d) for d in group))}** |')
+w("")
+
+
+def feet(legs):
+    return ft_in(sum(up(d) for d in legs))
+
+
+plain = [d for d in spiral if is_return(d)]
+dwall = [d for d in spiral if not is_return(d)]
+longest = max(spiral, key=up)
+summary = f'{pieces(len(spiral))}, {feet(spiral)} in all.'
+if plain:
+    summary += (f' {pieces(len(plain)).capitalize()} ({feet(plain)}) are return legs that '
+                f'can be plain spiral, leaving {pieces(len(dwall))} ({feet(dwall)}) of '
+                "double-wall.")
+if future_spiral:
+    summary += (f' {pieces(len(future_spiral)).capitalize()} ({feet(future_spiral)}) are '
+                "future legs, which the materials summary and cost figures on this page "
+                "leave out. Rounding up and those future legs are why the subtotals "
+                "here run a little higher than the summary's.")
+w(summary + f' The longest piece is {ft_in(up(longest))}, so nothing approaches a '
+  "20 ft fabrication limit or needs a field joint mid-leg.")
+w("")
+for d in odd:
+    w(f'\\* **{d["stem"]} {d["ordinal"]} is drawn at {d["section"][1]:.2f}″, not a '
+      f'nominal size.** Confirm what it is before it goes on an order — a diameter '
+      "like that usually means the object traces a duct already in the house rather "
+      "than one to be made.")
+    w("")
 
 live_regs = [r for r in regs if not r["future"]]
 branches = [r for r in rows if "branch" in r["stem"].lower() and not r["future"]]
