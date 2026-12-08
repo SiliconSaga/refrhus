@@ -47,6 +47,22 @@ def axis_of(f):
     return max((("x", ex), ("y", ey), ("z", h)), key=lambda t: t[1])[0]
 
 
+def centre_line(f):
+    """The two ends of a cylinder's centre-line, in inches, as (x, y, z)."""
+    def g(k):
+        return IN(float(f.get(k) or 0))
+    length = g("height")
+    a, p, r = (float(f.get(k) or 0) for k in ("angle", "pitch", "roll"))
+    # An upright cylinder's axis is +z; pitch tips it along the piece's own y and
+    # roll along its x. The minus sign is empirical: it is the convention under
+    # which the one sloped leg in this model meets its neighbour (4in apart
+    # rather than 23in).
+    ux, uy, uz = -math.sin(r), -math.sin(p), math.cos(p) * math.cos(r)
+    d = (ux * math.cos(a) - uy * math.sin(a), ux * math.sin(a) + uy * math.cos(a), uz)
+    c = (g("x"), g("y"), g("elevation") + (g("heightInPlan") or length) / 2)
+    return [tuple(c[i] + s * d[i] * length / 2 for i in range(3)) for s in (-1, 1)]
+
+
 ducts, regs = [], []
 for f in root.iter("pieceOfFurniture"):
     nm = f.get("name") or ""
@@ -83,6 +99,7 @@ for f in root.iter("pieceOfFurniture"):
                           shape=shape, length=dims[2], section=(dims[0], dims[1]),
                           material=tag or DEFAULT_MATERIAL[shape],
                           axis=axis_of(f), future=future, tagged=bool(tag),
+                          ends=centre_line(f) if shape == "round" else None,
                           # A cylinder stands upright until pitched or rolled over.
                           tilt=math.degrees(abs(float(f.get("pitch") or f.get("roll") or 0))) % 180,
                           ordinal=int(re.search(r"(\d+)$", bare).group(1))
@@ -216,8 +233,9 @@ w("")
 n_dia = len({s for (s, mat) in tally if "round" in s})
 w("Two smaller things worth raising at the same time: this job totals under 100 ft "
   f"of round across {n_dia} diameters, which is a small order for a commercial shop and "
-  "may run into a minimum; and **9″ is the least common size** here, so "
-  "it is the one most likely to be a special run rather than something on the rack.")
+  "may run into a minimum" + ("." if not any(s == "9″ round" for (s, mat) in tally) else
+  "; and **9″ is the least common size** here, so "
+  "it is the one most likely to be a special run rather than something on the rack."))
 w("")
 w("**An `oval` section is the box it must fit inside, not its airway.** A flat oval "
   "turns each corner into a semicircular end, so a run listed 14x18 carries about "
@@ -256,6 +274,15 @@ future_spiral = [d for d in spiral if d["future"]]
 odd =[d for d in spiral if abs(d["section"][1] - round(d["section"][1])) > 0.05]
 
 w("### Round duct, leg by leg")
+w("")
+w("**Working plan as of December 2026: every round leg is being ordered as plain "
+  "single-wall spiral**, because the double-wall order would run to multiple weeks. "
+  "The `dwspiral` labels on this page are the design intent and are deliberately left "
+  "as they are while sizes are still moving. One consequence comes with that plan: a "
+  "plain supply run through the basement carries roughly 55°F air in cooling and "
+  "[will sweat unless it is wrapped](ducting-handover-plan.md#when-insulation-is-required), "
+  "so external wrap on the supply legs is part of the same decision. The return legs "
+  "need nothing.")
 w("")
 w("One row per drawn piece, because the shop makes each one to order. **Diameter is "
   "airway** — the inside of the inner wall — and every length is the drawn centre-line "
@@ -322,6 +349,48 @@ for d in odd:
       "like that usually means the object traces a duct already in the house rather "
       "than one to be made.")
     w("")
+
+# --- Round-to-round joints ---------------------------------------------------
+# Elbows are made to an angle, so the angle is part of the order. Only joints
+# between consecutive round legs of one run are derivable from names alone.
+def joint(a, b):
+    """Turn in degrees at the nearest pair of ends: 0 is straight on."""
+    _, i, j = min((math.dist(a["ends"][i], b["ends"][j]), i, j)
+                  for i in (0, 1) for j in (0, 1))
+    u = [a["ends"][i][k] - a["ends"][1 - i][k] for k in range(3)]
+    v = [b["ends"][1 - j][k] - b["ends"][j][k] for k in range(3)]
+    cos = sum(x * y for x, y in zip(u, v)) / (math.hypot(*u) * math.hypot(*v))
+    return math.degrees(math.acos(max(-1.0, min(1.0, cos))))
+
+
+joints = []
+for stem in sorted({d["stem"] for d in spiral}, key=lambda s: (s.startswith("FUTURE"), s)):
+    legs = sorted((d for d in spiral if d["stem"] == stem), key=lambda d: d["ordinal"])
+    joints += [(a, b, joint(a, b)) for a, b in zip(legs, legs[1:])
+               if b["ordinal"] == a["ordinal"] + 1]
+
+w("### Round duct, joint by joint")
+w("")
+w("Where two round legs of the same run meet, and the angle the duct turns through "
+  "there as drawn — **0° is straight on, 90° a square elbow**. These are the model's "
+  "angles, not the house's: an elbow made to a fixed angle has to match what is "
+  "actually between the two legs on site, so **measure each one before it is "
+  "ordered**, the 35° ones first.")
+w("")
+w("| Run | Joint | Dia. | From | To | Turn |")
+w("|---|:-:|:-:|:-:|:-:|---:|")
+for a, b, turn in joints:
+    da, db = round(a["section"][1]), round(b["section"][1])
+    dia = f"{da}″" if da == db else f"{da}″ → {db}″"
+    w(f'| {a["stem"]} | {a["ordinal"]} → {b["ordinal"]} | {dia} | {lie(a)} | {lie(b)} | '
+      f'{turn:.0f}° |')
+w("")
+square = sum(1 for *_, t in joints if abs(t - 90) < 1)
+w(f"{len(joints)} joints: {square} square, {len(joints) - square} not. **This is not "
+  "the whole elbow count.** It leaves out every place a round leg meets a rectangular "
+  "one, a register boot, a trunk or the plenum, and every take-off where one run "
+  "leaves another — none of which the model draws.")
+w("")
 
 live_regs = [r for r in regs if not r["future"]]
 branches = [r for r in rows if "branch" in r["stem"].lower() and not r["future"]]

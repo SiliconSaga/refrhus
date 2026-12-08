@@ -26,7 +26,7 @@ Lengths are centre-line and **do not deduct for fittings**, so they run long at 
 | Supply branch for play room south | 2nd floor | 2 | 6x10 | rect | 9.7 ft | 1 |
 | Supply branch for west kitchen and west basement | Basement | 4 | 8″ round / 4x10 | dwspiral / rect | 23.0 ft | 3 |
 | Supply branch for west living room | Basement | 2 | 6″ round / 4x10 | dwspiral / rect | 8.7 ft | 1 |
-| Supply branch for west living room and future mud room | Basement | 2 | 9″ round | dwspiral | 16.7 ft | 1 |
+| Supply branch for west living room and future mud room | Basement | 2 | 8″ round | dwspiral | 16.7 ft | 1 |
 | Supply plenum | Basement | 1 | 12x20 | rect | 2.0 ft | 0 |
 | FUTURE supply branch for mud room *(future)* | Basement | 3 | 6″ round | dwspiral | 6.5 ft | 2 |
 
@@ -43,7 +43,7 @@ Lengths are centre-line and **do not deduct for fittings**, so they run long at 
 | Return plenum | Basement | 1 | 12x20 | rect | 10.0 ft | 0 |
 | SE return trunk | Basement, Main | 3 | 12x12 / 9x9 | rect | 18.3 ft | 1 |
 | SW return branch for living room and SW basement | Basement | 1 | 4x12 | rect | 1.8 ft | 0 |
-| SW return trunk | Basement | 4 | 9x9 / 9″ round | rect / dwspiral | 17.9 ft | 3 |
+| SW return trunk | Basement | 4 | 9x9 / 8″ round | rect / dwspiral | 17.9 ft | 3 |
 | FUTURE North return branch for mud room *(future)* | Crawlspace | 1 | 6x6 | oval | 16.0 ft | 0 |
 
 ## Registers and grilles
@@ -95,16 +95,15 @@ Fairfield is the near one and covers every size on this job. Andover is the larg
 
 **The question to settle on the first call is inner versus outer diameter.** Everything above is sized by *airway*, and on double-wall the insulation sits inside the shell — so a supplier quoting outer diameter delivers roughly two inches less airway than the schedule assumes, on every round run at once.
 
-Two smaller things worth raising at the same time: this job totals under 100 ft of round across 3 diameters, which is a small order for a commercial shop and may run into a minimum; and **9″ is the least common size** here, so it is the one most likely to be a special run rather than something on the rack.
+Two smaller things worth raising at the same time: this job totals under 100 ft of round across 2 diameters, which is a small order for a commercial shop and may run into a minimum.
 
 **An `oval` section is the box it must fit inside, not its airway.** A flat oval turns each corner into a semicircular end, so a run listed 14x18 carries about 210 in² against the 252 the two numbers multiply to — roughly 20% less on every oval run here. The box is what is printed because the box is what has to clear the framing; size the airflow off the airway.
 
 | Section | Material | Linear feet |
 |---|---|---:|
-| 8″ round | dwspiral | 55.1 |
+| 8″ round | dwspiral | 87.9 |
 | 6x10 | rect | 52.9 |
 | 4x10 | rect | 37.8 |
-| 9″ round | dwspiral | 32.8 |
 | 4x8 | rect | 24.4 |
 | 9x9 | rect | 20.0 |
 | 8x8 | rect | 20.0 |
@@ -129,18 +128,17 @@ Two smaller things worth raising at the same time: this job totals under 100 ft 
 
 ### Round duct, leg by leg
 
+**Working plan as of December 2026: every round leg is being ordered as plain single-wall spiral**, because the double-wall order would run to multiple weeks. The `dwspiral` labels on this page are the design intent and are deliberately left as they are while sizes are still moving. One consequence comes with that plan: a plain supply run through the basement carries roughly 55°F air in cooling and [will sweat unless it is wrapped](ducting-handover-plan.md#when-insulation-is-required), so external wrap on the supply legs is part of the same decision. The return legs need nothing.
+
 One row per drawn piece, because the shop makes each one to order. **Diameter is airway** — the inside of the inner wall — and every length is the drawn centre-line length **rounded up to the whole inch**, which still runs through the elbows at each end. Have whoever supplies the fittings take off their allowance before these become cut lengths; ordered as printed, each piece arrives long and is trimmed on site.
 
 **This is two orders, not one.** Supply legs need double-wall against condensation and are the custom order. Return legs carry room-temperature air and never sweat, so those marked *(can be uninsulated)* can be plain single-wall spiral, bought separately and sooner. Legs marked *(could defer install)* belong to a *FUTURE* run for a space not yet built; they are listed so they can be made in the same custom order and hung later. *Leg* is the segment's number within its run, as in the object's name in the model.
 
 | Dia. | Run | Leg | Side | Lie | Length |
 |:-:|---|:-:|:-:|:-:|---:|
-| 9″ | SW return trunk (can be uninsulated) | 2 | return | vertical | 5′ 8″ |
-| 9″ | SW return trunk (can be uninsulated) | 3 | return | horizontal | 3′ 0″ |
-| 9″ | SW return trunk (can be uninsulated) | 4 | return | horizontal | 7′ 6″ |
-| 9″ | Supply branch for west living room and future mud room | 1 | supply | vertical | 4′ 8″ |
-| 9″ | Supply branch for west living room and future mud room | 2 | supply | horizontal | 12′ 0″ |
-| **9″** | **5 pieces** | | | | **32′ 10″** |
+| 8″ | SW return trunk (can be uninsulated) | 2 | return | vertical | 5′ 8″ |
+| 8″ | SW return trunk (can be uninsulated) | 3 | return | horizontal | 3′ 0″ |
+| 8″ | SW return trunk (can be uninsulated) | 4 | return | horizontal | 7′ 6″ |
 | 8″ | Supply branch for little kids room | 1 | supply | horizontal | 2′ 8″ |
 | 8″ | Supply branch for little kids room | 2 | supply | horizontal | 9′ 0″ |
 | 8″ | Supply branch for main bed north and basement east | 1 | supply | sloped | 3′ 4″ |
@@ -150,7 +148,9 @@ One row per drawn piece, because the shop makes each one to order. **Diameter is
 | 8″ | Supply branch for west kitchen and west basement | 1 | supply | vertical | 4′ 8″ |
 | 8″ | Supply branch for west kitchen and west basement | 2 | supply | horizontal | 10′ 0″ |
 | 8″ | Supply branch for west kitchen and west basement | 3 | supply | horizontal | 6′ 4″ |
-| **8″** | **9 pieces** | | | | **55′ 1″** |
+| 8″ | Supply branch for west living room and future mud room | 1 | supply | vertical | 4′ 8″ |
+| 8″ | Supply branch for west living room and future mud room | 2 | supply | horizontal | 12′ 0″ |
+| **8″** | **14 pieces** | | | | **87′ 11″** |
 | 6″ | Supply branch for play room east | 1 | supply | sloped | 3′ 8″ |
 | 6″ | Supply branch for west living room | 1 | supply | horizontal | 6′ 8″ |
 | 6″ | FUTURE supply branch for mud room (could defer install) | 1 | supply | horizontal | 2′ 6″ |
@@ -159,6 +159,25 @@ One row per drawn piece, because the shop makes each one to order. **Diameter is
 | **6″** | **5 pieces** | | | | **16′ 10″** |
 
 19 pieces, 104′ 9″ in all. 3 pieces (16′ 2″) are return legs that can be plain spiral, leaving 16 pieces (88′ 7″) of double-wall. 3 pieces (6′ 6″) are future legs, which the materials summary and cost figures on this page leave out. Rounding up and those future legs are why the subtotals here run a little higher than the summary's. The longest piece is 12′ 0″, so nothing approaches a 20 ft fabrication limit or needs a field joint mid-leg.
+
+### Round duct, joint by joint
+
+Where two round legs of the same run meet, and the angle the duct turns through there as drawn — **0° is straight on, 90° a square elbow**. These are the model's angles, not the house's: an elbow made to a fixed angle has to match what is actually between the two legs on site, so **measure each one before it is ordered**, the 35° ones first.
+
+| Run | Joint | Dia. | From | To | Turn |
+|---|:-:|:-:|:-:|:-:|---:|
+| SW return trunk | 2 → 3 | 8″ | vertical | horizontal | 90° |
+| SW return trunk | 3 → 4 | 8″ | horizontal | horizontal | 90° |
+| Supply branch for little kids room | 1 → 2 | 8″ | horizontal | horizontal | 35° |
+| Supply branch for main bed north and basement east | 1 → 2 | 8″ | sloped | horizontal | 35° |
+| Supply branch for office east | 1 → 2 | 8″ | horizontal | horizontal | 35° |
+| Supply branch for west kitchen and west basement | 1 → 2 | 8″ | vertical | horizontal | 90° |
+| Supply branch for west kitchen and west basement | 2 → 3 | 8″ | horizontal | horizontal | 90° |
+| Supply branch for west living room and future mud room | 1 → 2 | 8″ | vertical | horizontal | 90° |
+| FUTURE supply branch for mud room | 1 → 2 | 6″ | horizontal | horizontal | 90° |
+| FUTURE supply branch for mud room | 2 → 3 | 6″ | horizontal | horizontal | 90° |
+
+10 joints: 7 square, 3 not. **This is not the whole elbow count.** It leaves out every place a round leg meets a rectangular one, a register boot, a trunk or the plenum, and every take-off where one run leaves another — none of which the model draws.
 
 ## Cost — planning grade only
 

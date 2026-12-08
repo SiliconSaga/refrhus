@@ -47,6 +47,8 @@ Sized on face velocity only. **Supplies assume 75% free area** — the generous 
 
 Targets: supplies **500–750 fpm** is the normal band and 600 is where this document starts objecting; returns **300–500 fpm**, with the sizes below aimed at the quiet end. That aim is a choice, and an expensive one — **a return sized at 300 fpm is two-thirds larger than the same airflow at 500.** Treat 500 as the requirement and the rest as comfort.
 
+**One return is knowingly over that: the round stretch of the SW return trunk is 8″.** At the full 221 CFM — Living room 134 plus the Future Media Room's 87 — it runs about 630 fpm. It was drawn 9″ to land on 500, but 9″ turned out not to be orderable, and 10″ was judged more duct than the run is worth: the trunk and its grille sit away from where anyone would notice the noise, friction at 8″ is still about the design 0.08 in.wc/100 ft, and until the media room exists it carries only the 134, at about 385 fpm. Decided by the owner, December 2026.
+
 **This is not Manual T.** Throw, spread, drop and NC need the room's dimensions against a specific manufacturer's catalogue, and the choice of *where* on the wall or floor matters as much as the size. Treat the faces below as the starting schedule a contractor prices, not as a selection.
 
 Faces below are **as drawn in the model**, sized against available space, with the resulting velocity computed. Every face is now inside its band.
