@@ -12,7 +12,7 @@ A 1950s house in West Orange, NJ, modelled in Sweet Home 3D and tracked **explod
 | `Refrhus.sh3d` | The packed file you open in Sweet Home 3D. Generated, gitignored. |
 | `eldr-sidecar.yaml` | Thermal assumptions [Eldr](https://github.com/SiliconSaga/eldr) reads alongside the geometry: assemblies, design conditions, infiltration. Live input. |
 | `hvac/` | The professional Manual J reports and the current Eldr run. See [`hvac/index.md`](hvac/index.md). |
-| `tools/` | Generators. `partslist.py` rebuilds `ducting-parts-list.md` from the model. |
+| `tools/` | Generators. `partslist.py` rebuilds `ducting-parts-list.md` and the pages under `parts/` from the model. |
 | `_config.yml`, `_layouts/`, `_includes/`, `_sass/`, `_data/`, `assets/` | Jekyll site scaffolding. The documents themselves stay plain markdown. |
 
 ### The duct design
@@ -21,7 +21,7 @@ A 1950s house in West Orange, NJ, modelled in Sweet Home 3D and tracked **explod
 |---|---|
 | [`ducting-scheme.md`](ducting-scheme.md) | **Start here.** The scheme, why it is shaped that way, the one-unit-versus-two comparison, and build details |
 | [`ducting-register-schedule.md`](ducting-register-schedule.md) | Per-register airflow, duct size and face size. Hand-edited |
-| [`ducting-parts-list.md`](ducting-parts-list.md) | **Generated** — run `tools/partslist.py`, do not edit |
+| [`ducting-parts-list.md`](ducting-parts-list.md), `parts/` | **Generated** — the parts index and one page per table. Run `tools/partslist.py`, do not edit |
 | [`ducting-handover-plan.md`](ducting-handover-plan.md) | Modelling conventions and what remains open |
 | [`ducting-model-audit.md`](ducting-model-audit.md) | What is drawn, checked against the schedule |
 

@@ -61,6 +61,16 @@ h2 {
 }
 h3 { font-size: 1.1rem; }
 
+// The "#" after each heading: a link to that section, added by the layout script.
+.heading-link {
+  margin-left: 0.4em;
+  color: var(--muted);
+  font-weight: 400;
+  text-decoration: none;
+
+  &:hover, &:focus { color: var(--accent); }
+}
+
 p { margin: 0 0 1rem; }
 ul, ol { padding-left: 1.4rem; margin: 0 0 1rem; }
 li { margin-bottom: 0.3rem; }
