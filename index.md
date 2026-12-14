@@ -25,12 +25,13 @@ This is a working record of one house, not a document written for a single job. 
 
 | | |
 |---|---|
-| **The proposal** | What changing the ductwork would involve, and what it would cost — the [scheme](ducting-scheme.md), the [register schedule](ducting-register-schedule.md), the [parts list](ducting-parts-list.md) |
+| **The proposal** | What changing the ductwork would involve — the [scheme](ducting-scheme.md) and the [register schedule](ducting-register-schedule.md) |
+| **Parts and cost** | What it takes and what it would cost, one short page per table — start at the [parts overview](ducting-parts-list.md) |
 | **Calculations** | Where the numbers come from and how far they can be trusted — [ours against the professionals'](hvac/index.md), [their Manual J](hvac/professional-manual-j.md), [the current run](hvac/eldr-report.md) |
 | **The house as measured** | The building itself: what was measured, how, and what it turned out to be |
 | **Appendix** | Method and tooling — how the schematic is read, how this site is built, what is still unmeasured |
 
-An HVAC company probably wants **The proposal** and little else. The **Calculations** are there for anyone who would rather check the numbers than take them.
+An HVAC company probably wants **The proposal** and **Parts and cost**, and little else. The **Calculations** are there for anyone who would rather check the numbers than take them.
 
 ## Load and equipment
 
@@ -43,9 +44,9 @@ An HVAC company probably wants **The proposal** and little else. The **Calculati
 | Manual S on the current model | 3.4 tons |
 | **Size to quote** | **4.0 tons** |
 | Existing unit | 4.0 tons |
-| Duct, straight runs | 344 ft across 29 live runs |
-| Registers and grilles | 25 |
-| Whole job, pre-incentive | **$12,200–29,200** |
+| Duct, straight runs | 365 ft across 28 live runs |
+| Registers and grilles | 23 in scope |
+| Whole job, pre-incentive | **$12,400–29,800** |
 
 Design temperatures come from the Newark, NJ station.
 

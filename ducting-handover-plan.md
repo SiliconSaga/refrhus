@@ -40,7 +40,7 @@ Vocabulary: `[rect]` · `[spiral]` · `[dwspiral]` (double-wall) · `[oval]` · 
 
 Every cylinder in the model is in the basement, and every basement *supply* needs insulation against condensation anyway. That leaves exactly one return run that could be plain spiral — originally judged not worth a second product line.
 
-**That simplification has since been reversed for ordering.** Double-wall turned out to be a per-piece custom order, while plain spiral can be bought sooner, so the round return is now expected to be plain single-wall spiral, bought separately and ahead of the double-wall. The model default is unchanged — an untagged cylinder still reads `[dwspiral]` — and the [leg-by-leg table](ducting-parts-list.md#round-duct-leg-by-leg) marks the return legs *(can be uninsulated)*.
+**That simplification has since been reversed for ordering.** Double-wall turned out to be a per-piece custom order, while plain spiral can be bought sooner, so the round return is now expected to be plain single-wall spiral, bought separately and ahead of the double-wall. The model default is unchanged — an untagged cylinder still reads `[dwspiral]` — and the [leg-by-leg table](parts/round-duct-legs.md) marks the return legs *(can be uninsulated)*.
 
 **The explicit `[dwspiral]` tags on the supply runs stay**, even though the default now covers them, because they carry a distinction the default cannot: on a supply, double-wall is **required**; on the return it is merely **convenient**. If cost ever forces the question, the tagged runs are the ones that cannot change.
 

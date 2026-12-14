@@ -1,7 +1,7 @@
 # Keep the generated documents in step with the model on `main`.
 #
-# `hvac/eldr-report.md` and `ducting-parts-list.md` are both derived from
-# `Home.xml`. Regenerating them here means the site is never stale relative to
+# `hvac/eldr-report.md`, `ducting-parts-list.md` and the pages under `parts/`
+# are all derived from `Home.xml`. Regenerating them here means the site is never stale relative to
 # the model, and a drifted figure shows up as a commit rather than as a review
 # finding three sessions later.
 #
@@ -65,7 +65,11 @@ jobs:
       - name: Regenerate the parts list
         env:
           PYTHONPATH: ${{ github.workspace }}/.eldr
-        run: python tools/partslist.py
+        # Clear first: the generator does not delete a page it stopped writing,
+        # and the checkout still has the old one.
+        run: |
+          rm -rf parts
+          python tools/partslist.py
 
       - uses: actions/upload-artifact@v4
         with:
@@ -73,6 +77,7 @@ jobs:
           path: |
             hvac/eldr-report.md
             ducting-parts-list.md
+            parts/
           if-no-files-found: error
 
   commit:
@@ -93,15 +98,20 @@ jobs:
           set -euo pipefail
           cp generated/hvac/eldr-report.md hvac/eldr-report.md
           cp generated/ducting-parts-list.md ducting-parts-list.md
+          # Replace the directory whole, so a page the generator stopped
+          # writing does not linger.
+          rm -rf parts
+          cp -r generated/parts parts
           rm -rf generated
 
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet -- hvac/eldr-report.md ducting-parts-list.md; then
+          # Stage first: a plain `git diff` cannot see a newly added page.
+          git add -A hvac/eldr-report.md ducting-parts-list.md parts
+          if git diff --cached --quiet; then
             echo "generated documents already match the model"
             exit 0
           fi
-          git add hvac/eldr-report.md ducting-parts-list.md
           git commit -m "regenerate the load report and parts list from the model
 
           Automated: the model or side-car changed on main and the generated

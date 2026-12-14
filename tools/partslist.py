@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Generate the duct parts list from the model.
+"""Generate the duct parts list from the model: an index page plus sub-pages.
 
 Run membership comes from the object names — stem plus ordinal — never from
 geometry, so this needs no junction resolution. Round vs rectangular comes from
 the catalogue id rather than from guessing at near-square sections.
 
-Usage: partslist.py [Home.xml] [out.md]   (defaults are relative to this file)
+Usage: partslist.py [Home.xml] [index.md]   (defaults are relative to this file)
+The sub-pages land in `parts/` beside the index.
 
 Requires `defusedxml` (the only third-party dependency):
     python3 -m pip install defusedxml
@@ -26,6 +27,21 @@ except ImportError:
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOME = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "sh3d-internals", "Home.xml")
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, "ducting-parts-list.md")
+SUB = "parts"  # sub-page directory, beside the index
+
+PAGES = {}
+
+
+def page(name):
+    """Start an output page; `w` writes to it from here on."""
+    global w
+    PAGES[name] = []
+    w = PAGES[name].append
+
+
+INDEX = os.path.basename(OUT)  # what the sub-pages link back to
+
+
 def IN(cm):
     """Sweet Home 3D stores every length in centimetres; this house thinks in inches."""
     return cm / 2.54
@@ -151,24 +167,16 @@ for d in ducts:
          else f'{d["section"][0]:.0f}x{d["section"][1]:.0f}')
     tally[(s, d["material"])] += d["length"]
 
-L = []
-w = L.append
-w("# Duct parts list")
+page(f"{SUB}/duct-runs.md")
+w("# Duct runs")
 w("")
-w("**Generated from the model.** Every figure below is read from the drawn objects — "
-  "run membership from the object names, lengths and sections from the geometry, "
-  "register faces from the frame objects. Regenerate it rather than editing it.")
-w("")
-w("**Fittings are not in this list.** No elbows, tees, takeoffs, boots, transitions or "
-  "hangers are modelled, and the bend counts below are inferred from segment-to-segment "
-  "direction changes rather than drawn. A parts list that silently omitted fittings would "
-  "read as complete when it is not — **treat this as the straight-duct schedule and the "
-  "fitting count as the contractor's to supply.** That is work they are better placed to "
-  "do anyway, and asking for it is how the effective-length question gets answered.")
+w("One row per run, then the straight duct those runs add up to. Part of "
+  f"[the parts list](../{INDEX}); generated from the model.")
 w("")
 w("Lengths are centre-line and **do not deduct for fittings**, so they run long at every "
-  "junction. Runs marked *future* are drawn but out of scope, and are excluded from the "
-  "material totals.")
+  "junction. Bend counts are inferred from segment-to-segment direction changes rather "
+  "than drawn. Runs marked *future* are drawn but out of scope, and are excluded from "
+  "the material totals.")
 w("")
 
 for side in ("supply", "return"):
@@ -185,7 +193,31 @@ for side in ("supply", "return"):
           f'{r["total"] / 12:.1f} ft | {r["bends"]} |')
     w("")
 
-w("## Registers and grilles")
+w("## Materials summary")
+w("")
+w("Future runs excluded. Round sizes are **airway** — confirm whether a supplier quotes "
+  "inner or outer diameter on double-wall before ordering, because getting it backwards "
+  "costs two inches of diameter on every round run at once.")
+w("")
+w("**An `oval` section is the box it must fit inside, not its airway.** A flat oval "
+  "turns each corner into a semicircular end, so a run listed 14x18 carries about "
+  "210 in² against the 252 the two numbers multiply to — roughly 20% less on every "
+  "oval run here. The box is what is printed because the box is what has to clear the "
+  "framing; size the airflow off the airway.")
+w("")
+w("| Section | Material | Linear feet |")
+w("|---|---|---:|")
+for (s, mat), ln in sorted(tally.items(), key=lambda kv: -kv[1]):
+    w(f"| {s} | {mat} | {ln / 12:.1f} |")
+w(f'| **Total** | | **{sum(tally.values()) / 12:.1f}** |')
+w("")
+
+page(f"{SUB}/registers.md")
+w("# Registers and grilles")
+w("")
+w("Every register and grille face drawn in the model. Part of "
+  f"[the parts list](../{INDEX}); sizes are argued in "
+  "[the register schedule](../ducting-register-schedule.md).")
 w("")
 w("| Register | Level | Face | Style |")
 w("|---|---|:-:|:-:|")
@@ -194,18 +226,14 @@ for r in sorted(regs, key=lambda r: (r["future"], r["side"], r["name"])):
     w(f'| {r["name"]}{fut} | {r["level"]} | {r["face"][0]:.0f}x{r["face"][1]:.0f} | {r["style"]} |')
 w("")
 
-w("## Materials summary")
+page(f"{SUB}/round-duct-suppliers.md")
+w("# Where the round duct comes from")
 w("")
-w("Future runs excluded. Round sizes are **airway** — confirm whether a supplier quotes "
-  "inner or outer diameter on double-wall before ordering, because getting it backwards "
-  "costs two inches of diameter on every round run at once.")
-w("")
-w("### Where the round duct comes from")
-w("")
-w("**Only the supply legs need it.** The summary below prints every round run as "
+w("**Only the supply legs need it.** [The materials summary](duct-runs.md#materials-summary) "
+  "prints every round run as "
   "`dwspiral` because that is the model's default for a cylinder, but the round return "
   "run carries room-temperature air and can be plain single-wall spiral — a separate, "
-  "earlier purchase. [The leg-by-leg table](#round-duct-leg-by-leg) marks which is which.")
+  "earlier purchase. [The leg-by-leg table](round-duct-legs.md) marks which is which.")
 w("")
 w("Double-wall spiral is fabricator-made rather than a stocked wholesale item, and "
   "two shops within reach of the house make it. Both confirmed from their own "
@@ -226,7 +254,7 @@ w("Fairfield is the near one and covers every size on this job. Andover is the "
   "larger shop and the one more likely to have odd sizes on the floor.")
 w("")
 w("**The question to settle on the first call is inner versus outer diameter.** "
-  "Everything above is sized by *airway*, and on double-wall the insulation sits "
+  "Every round size in this package is *airway*, and on double-wall the insulation sits "
   "inside the shell — so a supplier quoting outer diameter delivers roughly two "
   "inches less airway than the schedule assumes, on every round run at once.")
 w("")
@@ -237,19 +265,6 @@ w("Two smaller things worth raising at the same time: this job totals under 100 
   "; and **9″ is the least common size** here, so "
   "it is the one most likely to be a special run rather than something on the rack."))
 w("")
-w("**An `oval` section is the box it must fit inside, not its airway.** A flat oval "
-  "turns each corner into a semicircular end, so a run listed 14x18 carries about "
-  "210 in² against the 252 the two numbers multiply to — roughly 20% less on every "
-  "oval run here. The box is what is printed because the box is what has to clear the "
-  "framing; size the airflow off the airway.")
-w("")
-w("| Section | Material | Linear feet |")
-w("|---|---|---:|")
-for (s, mat), ln in sorted(tally.items(), key=lambda kv: -kv[1]):
-    w(f"| {s} | {mat} | {ln / 12:.1f} |")
-w(f'| **Total** | | **{sum(tally.values()) / 12:.1f}** |')
-w("")
-
 # --- Double-wall spiral, one row per drawn leg ------------------------------
 # The shop makes each piece to order, so the unit it needs is the leg — not the
 # run, and not the linear-foot total above.
@@ -273,14 +288,15 @@ spiral = sorted((d for d in ducts if d["material"] == "dwspiral"),
 future_spiral = [d for d in spiral if d["future"]]
 odd =[d for d in spiral if abs(d["section"][1] - round(d["section"][1])) > 0.05]
 
-w("### Round duct, leg by leg")
+page(f"{SUB}/round-duct-legs.md")
+w("# Round duct, leg by leg")
 w("")
 w("**Working plan as of December 2026: every round leg is being ordered as plain "
   "single-wall spiral**, because the double-wall order would run to multiple weeks. "
-  "The `dwspiral` labels on this page are the design intent and are deliberately left "
+  "The `dwspiral` labels in this parts list are the design intent and are deliberately left "
   "as they are while sizes are still moving. One consequence comes with that plan: a "
   "plain supply run through the basement carries roughly 55°F air in cooling and "
-  "[will sweat unless it is wrapped](ducting-handover-plan.md#when-insulation-is-required), "
+  "[will sweat unless it is wrapped](../ducting-handover-plan.md#when-insulation-is-required), "
   "so external wrap on the supply legs is part of the same decision. The return legs "
   "need nothing.")
 w("")
@@ -337,9 +353,9 @@ if plain:
                 "double-wall.")
 if future_spiral:
     summary += (f' {pieces(len(future_spiral)).capitalize()} ({feet(future_spiral)}) are '
-                "future legs, which the materials summary and cost figures on this page "
-                "leave out. Rounding up and those future legs are why the subtotals "
-                "here run a little higher than the summary's.")
+                "future legs, which [the materials summary](duct-runs.md#materials-summary) "
+                "and [the cost figures](cost.md) leave out. Rounding up and those future "
+                "legs are why the subtotals here run a little higher than the summary's.")
 w(summary + f' The longest piece is {ft_in(up(longest))}, so nothing approaches a '
   "20 ft fabrication limit or needs a field joint mid-leg.")
 w("")
@@ -369,13 +385,16 @@ for stem in sorted({d["stem"] for d in spiral}, key=lambda s: (s.startswith("FUT
     joints += [(a, b, joint(a, b)) for a, b in zip(legs, legs[1:])
                if b["ordinal"] == a["ordinal"] + 1]
 
-w("### Round duct, joint by joint")
+page(f"{SUB}/round-duct-joints.md")
+w("# Round duct, joint by joint")
+w("")
+w("Goes with [the leg-by-leg table](round-duct-legs.md), whose pieces these joints connect.")
 w("")
 w("Where two round legs of the same run meet, and the angle the duct turns through "
   "there as drawn — **0° is straight on, 90° a square elbow**. These are the model's "
   "angles, not the house's: an elbow made to a fixed angle has to match what is "
   "actually between the two legs on site, so **measure each one before it is "
-  "ordered**, the 35° ones first.")
+  "ordered**, the ones that are not square first.")
 w("")
 w("| Run | Joint | Dia. | From | To | Turn |")
 w("|---|:-:|:-:|:-:|:-:|---:|")
@@ -426,7 +445,8 @@ duct_hi = sum(c[3] for c in duct_rows)
 lo = sum(c[2] for c in cost)
 hi = sum(c[3] for c in cost)
 
-w("## Cost — planning grade only")
+page(f"{SUB}/cost.md")
+w("# Cost — planning grade only")
 w("")
 w("**Every figure here is a band, and the bands are wide on purpose.** Fabrication, "
   "access and region move installed duct pricing more than size does, so a single "
@@ -450,7 +470,7 @@ w("**Fittings are missing from that subtotal and they are not a rounding error.*
   "job's material cost**, and none of them are modelled here — so treat the straight-"
   "duct figure as roughly two thirds of the real material story.")
 w("")
-w("### Labour is already inside those bands")
+w("## Labour is already inside those bands")
 w("")
 w("The $/ft figures above are *installed*, not material-only, so labour is not a line "
   "to add — it is most of what the band's width represents. For sanity-checking a "
@@ -463,7 +483,7 @@ w("Published estimates of labour's *share* of a duct job disagree sharply — on
   "duct fished through finished walls. This house is both, which is why the "
   "bands here are wide and why a walkthrough quote will beat any figure on this page.")
 w("")
-w("### Ducted extras, priced separately")
+w("## Ducted extras, priced separately")
 w("")
 w("| Option | Installed | Note |")
 w("|---|---|---|")
@@ -476,12 +496,12 @@ w("| Whole-house humidifier | **$400–1,200**, up to $2,500 | Bypass or steam. 
 w("")
 w("**A media cleaner has a real interaction with this design and the others do not.** "
   "A deep filter adds static pressure to the return side, and the return side is "
-  "already this system's constraint — see the main-floor return path above. Size the "
+  "already this system's constraint — see [the scheme](../ducting-scheme.md). Size the "
   "filter cabinet generously and account for its pressure drop in the same breath as "
   "the return trunk, rather than adding it afterwards. **The others are additions to "
   "the system; filtration is a change to it.**")
 w("")
-w("### Equipment, and why the number to quote is 4 tons")
+w("## Equipment, and why the number to quote is 4 tons")
 w("")
 w("Manual S on the current model recommends **3.5 tons** — 40,331 BTU/hr is 3.4 "
   "tons of load. The figure worth quoting against is **4.0**, and the reason is "
@@ -566,7 +586,7 @@ w("The number that matters is not the total, it is **the delta between one unit 
   "two**. The proposal is a second ducted handler in the **north knee-wall attic**, "
   "reached through the wall at the top of the stairs — so it is attic equipment, in a "
   "space our own model puts near 133°F on a summer design day. It is argued with on its "
-  "merits in [`ducting-scheme.md`](ducting-scheme.md).")
+  "merits in [`ducting-scheme.md`](../ducting-scheme.md).")
 w("")
 w("On cost alone, the delta is a second indoor unit, a second filter, a second "
   "condensate path — over a finished ceiling — a second service point reached through a "
@@ -579,6 +599,38 @@ w("**But cost is not what decides it, and neither is static pressure alone.** A 
   "registers the second unit can reach *before* asking whether one unit runs "
   "out of static pressure. The fitting counts settle the second question; only a site "
   "visit settles the first.")
+w("")
+page("index")
+w("# Duct parts list")
+w("")
+w("**Generated from the model.** Every figure in these pages is read from the drawn objects — "
+  "run membership from the object names, lengths and sections from the geometry, "
+  "register faces from the frame objects. Regenerate it rather than editing it.")
+w("")
+w("**Fittings are not in this list.** No elbows, tees, takeoffs, boots, transitions or "
+  "hangers are modelled, and the bend counts are inferred from segment-to-segment "
+  "direction changes rather than drawn. A parts list that silently omitted fittings would "
+  "read as complete when it is not — **treat this as the straight-duct schedule and the "
+  "fitting count as the contractor's to supply.** That is work they are better placed to "
+  "do anyway, and asking for it is how the effective-length question gets answered.")
+w("")
+
+w("## The pages")
+w("")
+w("| Page | What it holds | Headline |")
+w("|---|---|---|")
+w(f"| [Duct runs]({SUB}/duct-runs.md) | Every supply and return run, and the straight duct "
+  f"they add up to by section | {len(rows)} runs, {sum(tally.values()) / 12:.0f} ft |")
+w(f"| [Round duct, leg by leg]({SUB}/round-duct-legs.md) | One row per round piece, for "
+  f"ordering | {pieces(len(spiral))}, {feet(spiral)} |")
+w(f"| [Round duct, joint by joint]({SUB}/round-duct-joints.md) | The angle at each "
+  f"round-to-round elbow | {len(joints)} joints, {len(joints) - square} not square |")
+w(f"| [Where the round duct comes from]({SUB}/round-duct-suppliers.md) | The two local "
+  "spiral fabricators, and what to ask them | 2 shops |")
+w(f"| [Registers and grilles]({SUB}/registers.md) | Every face drawn, by level "
+  f"| {len(live_regs)} in scope |")
+w(f"| [Cost]({SUB}/cost.md) | Planning-grade bands, equipment tier, whole-job estimate "
+  f"| ${tot_lo:,.0f}–${tot_hi:,.0f} |")
 w("")
 w("## Counts")
 w("")
@@ -595,6 +647,9 @@ w("**Every takeoff wants a balancing damper, whatever the balance calculation sa
   "the balance is discovered.")
 w("")
 
-open(OUT, "w", encoding="utf-8").write("\n".join(L) + "\n")
-print(f"wrote {OUT}  ({len(rows)} runs, {len(regs)} registers, "
+for name, lines in PAGES.items():
+    path = OUT if name == "index" else os.path.join(os.path.dirname(OUT), name)
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    open(path, "w", encoding="utf-8").write("\n".join(lines) + "\n")
+print(f"wrote {OUT} and {len(PAGES) - 1} sub-pages  ({len(rows)} runs, {len(regs)} registers, "
       f"{sum(tally.values()) / 12:.0f} ft of duct)")
