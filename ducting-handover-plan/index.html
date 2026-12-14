@@ -43,7 +43,18 @@
       <ul class="nav-children">
         <li><a href="/refrhus/ducting-scheme/">Scheme and reasoning</a></li>
         <li><a href="/refrhus/ducting-register-schedule/">Register schedule</a></li>
-        <li><a href="/refrhus/ducting-parts-list/">Parts list and cost</a></li>
+      </ul>
+    </li>
+    <li class="nav-item">
+      <span class="nav-group">Parts and cost</span>
+      <ul class="nav-children">
+        <li><a href="/refrhus/ducting-parts-list/">Parts overview</a></li>
+        <li><a href="/refrhus/parts/duct-runs/">Duct runs</a></li>
+        <li><a href="/refrhus/parts/round-duct-legs/">Round duct, leg by leg</a></li>
+        <li><a href="/refrhus/parts/round-duct-joints/">Round duct, joint by joint</a></li>
+        <li><a href="/refrhus/parts/round-duct-suppliers/">Round duct suppliers</a></li>
+        <li><a href="/refrhus/parts/registers/">Registers and grilles</a></li>
+        <li><a href="/refrhus/parts/cost/">Cost</a></li>
       </ul>
     </li>
     <li class="nav-item">
@@ -143,7 +154,7 @@ Ducting: North supply trunk 4 [rect]
 
 <p>Every cylinder in the model is in the basement, and every basement <em>supply</em> needs insulation against condensation anyway. That leaves exactly one return run that could be plain spiral — originally judged not worth a second product line.</p>
 
-<p><strong>That simplification has since been reversed for ordering.</strong> Double-wall turned out to be a per-piece custom order, while plain spiral can be bought sooner, so the round return is now expected to be plain single-wall spiral, bought separately and ahead of the double-wall. The model default is unchanged — an untagged cylinder still reads <code class="language-plaintext highlighter-rouge">[dwspiral]</code> — and the <a href="/refrhus/ducting-parts-list/#round-duct-leg-by-leg">leg-by-leg table</a> marks the return legs <em>(can be uninsulated)</em>.</p>
+<p><strong>That simplification has since been reversed for ordering.</strong> Double-wall turned out to be a per-piece custom order, while plain spiral can be bought sooner, so the round return is now expected to be plain single-wall spiral, bought separately and ahead of the double-wall. The model default is unchanged — an untagged cylinder still reads <code class="language-plaintext highlighter-rouge">[dwspiral]</code> — and the <a href="/refrhus/parts/round-duct-legs/">leg-by-leg table</a> marks the return legs <em>(can be uninsulated)</em>.</p>
 
 <p><strong>The explicit <code class="language-plaintext highlighter-rouge">[dwspiral]</code> tags on the supply runs stay</strong>, even though the default now covers them, because they carry a distinction the default cannot: on a supply, double-wall is <strong>required</strong>; on the return it is merely <strong>convenient</strong>. If cost ever forces the question, the tagged runs are the ones that cannot change.</p>
 
@@ -396,6 +407,18 @@ Design airflow 1,217 → 1,241 CFM · Manual S 3.3 → 3.4 tons (recommendation 
       var open = document.querySelector('.site-nav').classList.toggle('open');
       button.setAttribute('aria-expanded', String(open));
     };
+
+    // --- heading links -----------------------------------------------------
+    // kramdown already gives every heading an id; this makes it reachable. The
+    // mark is always visible because a phone has no hover to reveal it.
+    document.querySelectorAll('.content h2[id], .content h3[id]').forEach(function (h) {
+      var a = document.createElement('a');
+      a.className = 'heading-link';
+      a.href = '#' + h.id;
+      a.textContent = '#';
+      a.setAttribute('aria-label', 'Link to this section: ' + h.textContent);
+      h.appendChild(a);
+    });
 
     // Mark the current page in the sidebar. Done client-side so the nav stays a
     // plain data file rather than needing a per-page front-matter key.

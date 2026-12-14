@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cost — planning grade only | Refr Hus</title>
+  <meta name="description" content="A 1950s house measured by hand, modelled in Sweet Home 3D, and run through a Manual J load calculation — with the duct design that came out of it.">
+  <link rel="stylesheet" href="/refrhus/assets/css/style.css"><script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('refrhus-theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches
+                            ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (e) {}
+  })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a href="/refrhus/" class="site-title">Refr Hus</a>
+    <div class="header-actions"><button class="theme-toggle" type="button" id="theme-toggle"
+              onclick="window.__refrhusToggleTheme(this)">
+        <span class="theme-icon" aria-hidden="true">&#9728;</span>
+        <span class="theme-label">enable light mode</span>
+      </button>
+      <button class="nav-toggle" type="button" aria-label="Toggle contents"
+              aria-expanded="false" aria-controls="site-nav"
+              onclick="window.__refrhusToggleNav(this)">
+        &#9776;
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="site-nav" id="site-nav" aria-label="Contents">
+  <ul class="nav-list">
+    <li class="nav-item">
+      <a href="/refrhus/">Overview</a>
+    </li>
+    <li class="nav-item">
+      <span class="nav-group">The proposal</span>
+      <ul class="nav-children">
+        <li><a href="/refrhus/ducting-scheme/">Scheme and reasoning</a></li>
+        <li><a href="/refrhus/ducting-register-schedule/">Register schedule</a></li>
+      </ul>
+    </li>
+    <li class="nav-item">
+      <span class="nav-group">Parts and cost</span>
+      <ul class="nav-children">
+        <li><a href="/refrhus/ducting-parts-list/">Parts overview</a></li>
+        <li><a href="/refrhus/parts/duct-runs/">Duct runs</a></li>
+        <li><a href="/refrhus/parts/round-duct-legs/">Round duct, leg by leg</a></li>
+        <li><a href="/refrhus/parts/round-duct-joints/">Round duct, joint by joint</a></li>
+        <li><a href="/refrhus/parts/round-duct-suppliers/">Round duct suppliers</a></li>
+        <li><a href="/refrhus/parts/registers/">Registers and grilles</a></li>
+        <li><a href="/refrhus/parts/cost/">Cost</a></li>
+      </ul>
+    </li>
+    <li class="nav-item">
+      <span class="nav-group">Calculations</span>
+      <ul class="nav-children">
+        <li><a href="/refrhus/hvac/">How the two compare</a></li>
+        <li><a href="/refrhus/hvac/professional-manual-j/">The professional Manual J</a></li>
+        <li><a href="/refrhus/hvac/eldr-report/">Current Eldr run</a></li>
+      </ul>
+    </li>
+    <li class="nav-item">
+      <span class="nav-group">The house as measured</span>
+      <ul class="nav-children">
+        <li><a href="/refrhus/HISTORY/">Construction history</a></li>
+        <li><a href="/refrhus/basement-structure/">Basement structure</a></li>
+        <li><a href="/refrhus/basement-joists/">Basement joists</a></li>
+        <li><a href="/refrhus/basement-measure-sheet/">Basement measurements</a></li>
+        <li><a href="/refrhus/chimney-measure-sheet/">Chimney measurements</a></li>
+        <li><a href="/refrhus/basement-post-details/">Basement post details</a></li>
+      </ul>
+    </li>
+    <li class="nav-item">
+      <span class="nav-group">Appendix</span>
+      <ul class="nav-children">
+        <li><a href="/refrhus/ducting-model-audit/">Model audit</a></li>
+        <li><a href="/refrhus/schematic-hitlist/">Measurement hit-list</a></li>
+        <li><a href="/refrhus/hvac/measurements/">Surface-temperature protocol</a></li>
+        <li><a href="/refrhus/ducting-handover-plan/">How this package is built</a></li>
+        <li><a href="/refrhus/scanning-plan/">3D scanning options</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+    <main class="content">
+      <h1 id="cost--planning-grade-only">Cost — planning grade only</h1>
+
+<p><strong>Every figure here is a band, and the bands are wide on purpose.</strong> Fabrication, access and region move installed duct pricing more than size does, so a single number would imply a precision this does not have. Use it to compare options against each other, not to budget.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Item</th>
+      <th style="text-align: right">Quantity</th>
+      <th style="text-align: right">Low</th>
+      <th style="text-align: right">High</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Round duct, double-wall spiral</td>
+      <td style="text-align: right">100 ft</td>
+      <td style="text-align: right">$1,199</td>
+      <td style="text-align: right">$2,997</td>
+    </tr>
+    <tr>
+      <td>Rectangular and oval, fabricated</td>
+      <td style="text-align: right">265 ft</td>
+      <td style="text-align: right">$2,648</td>
+      <td style="text-align: right">$6,620</td>
+    </tr>
+    <tr>
+      <td>Supply registers</td>
+      <td style="text-align: right">14</td>
+      <td style="text-align: right">$210</td>
+      <td style="text-align: right">$840</td>
+    </tr>
+    <tr>
+      <td>Return grilles</td>
+      <td style="text-align: right">9</td>
+      <td style="text-align: right">$225</td>
+      <td style="text-align: right">$900</td>
+    </tr>
+    <tr>
+      <td>Balancing dampers</td>
+      <td style="text-align: right">19</td>
+      <td style="text-align: right">$475</td>
+      <td style="text-align: right">$1,140</td>
+    </tr>
+    <tr>
+      <td>Duct only</td>
+      <td style="text-align: right"> </td>
+      <td style="text-align: right">$3,847</td>
+      <td style="text-align: right">$9,617</td>
+    </tr>
+    <tr>
+      <td><strong>Subtotal — duct, trim and dampers</strong></td>
+      <td style="text-align: right"> </td>
+      <td style="text-align: right"><strong>$4,757</strong></td>
+      <td style="text-align: right"><strong>$12,497</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>All figures are pre-incentive.</strong> No rebate, tax credit or utility programme is netted off anywhere in this document. Incentives change by year, by model and by jurisdiction, and a quote that quietly assumes one is a quote that cannot be compared against another.</p>
+
+<p><strong>Fittings are missing from that subtotal and they are not a rounding error.</strong> Elbows, tees, takeoffs, boots and transitions commonly run <strong>30–50% of a duct job’s material cost</strong>, and none of them are modelled here — so treat the straight-duct figure as roughly two thirds of the real material story.</p>
+
+<h2 id="labour-is-already-inside-those-bands">Labour is already inside those bands</h2>
+
+<p>The $/ft figures above are <em>installed</em>, not material-only, so labour is not a line to add — it is most of what the band’s width represents. For sanity-checking a quote that separates them: duct labour alone runs roughly <strong>$5–15 per linear foot</strong>, and HVAC labour is <strong>$75–150 per hour per technician</strong>.</p>
+
+<p>Published estimates of labour’s <em>share</em> of a duct job disagree sharply — one puts it near 22% of a whole-house replacement, another at 60%. <strong>That spread is a signal, not noise:</strong> it is the difference between duct run through open basement joists and duct fished through finished walls. This house is both, which is why the bands here are wide and why a walkthrough quote will beat any figure on this page.</p>
+
+<h2 id="ducted-extras-priced-separately">Ducted extras, priced separately</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>Installed</th>
+      <th>Note</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Media air cleaner</td>
+      <td><strong>$400–1,000</strong></td>
+      <td>A deep pleated filter in the return. The default choice, and the one with no downside beyond filter changes</td>
+    </tr>
+    <tr>
+      <td>UV treatment</td>
+      <td><strong>$400–800</strong>, up to $3,500</td>
+      <td>Coil-sterilising lamps at the low end; in-duct air treatment at the high end. Effectiveness claims vary far more than price does</td>
+    </tr>
+    <tr>
+      <td>Whole-house humidifier</td>
+      <td><strong>$400–1,200</strong>, up to $2,500</td>
+      <td>Bypass or steam. Steam costs more and holds a setpoint</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>A media cleaner has a real interaction with this design and the others do not.</strong> A deep filter adds static pressure to the return side, and the return side is already this system’s constraint — see <a href="/refrhus/ducting-scheme/">the scheme</a>. Size the filter cabinet generously and account for its pressure drop in the same breath as the return trunk, rather than adding it afterwards. <strong>The others are additions to the system; filtration is a change to it.</strong></p>
+
+<h2 id="equipment-and-why-the-number-to-quote-is-4-tons">Equipment, and why the number to quote is 4 tons</h2>
+
+<p>Manual S on the current model recommends <strong>3.5 tons</strong> — 40,331 BTU/hr is 3.4 tons of load. The figure worth quoting against is <strong>4.0</strong>, and the reason is the state of the model rather than a preference for headroom.</p>
+
+<p>The load calculation runs against geometry that is knowingly incomplete, and <strong>every gap in it points the same way</strong>:</p>
+
+<ul>
+  <li><strong>No grade line.</strong> Basement walls are classed below-grade over their whole height. Taking the professionals’ measured U-value alone moves the load to roughly 45,600 BTU/hr — 3.8 tons.</li>
+  <li><strong>The second-floor roof is not drawn.</strong> Ceiling area is modelled at 984 ft² against a professional report’s 1,547 — a third of that surface is missing, and it is the hot side of the house.</li>
+  <li><strong>Corrections to the model have tended to raise the load, not lower it</strong>, and every gap still open points the same way. Today’s figure reads as a floor rather than a midpoint.</li>
+</ul>
+
+<p><strong>The sizing verdict is one to hold loosely.</strong> 3.5 tons is what today’s model says; 3.8 is what one known-missing input alone would make it; and the remaining gaps have not been priced at all. Rounding to the next tier is the cheap direction to be wrong in — an oversized heat pump with inverter turndown short-cycles far less than a single-stage unit would, while an undersized one has no remedy short of replacement.</p>
+
+<p><strong>That is a load figure, not an equipment selection.</strong> Manual S finishes only once a specific matched indoor/outdoor pair is picked and its published capacities — minimum and maximum, at this climate’s design temperatures — are checked against the loads above. Nominal tonnage is shorthand for a capacity curve, and two units of the same nominal size need not deliver the same thing at 14°F. The candidate on file below is a candidate.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th style="text-align: right">Installed, pre-incentive</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>3.5-ton cold-climate heat pump, this class</td>
+      <td style="text-align: right">$5,000–9,000</td>
+    </tr>
+    <tr>
+      <td><strong>4.0-ton — the tier to quote</strong></td>
+      <td style="text-align: right"><strong>$5,500–10,500</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The Bosch IDS Ultra is the candidate on file. Treat both rows as placeholders until a dealer quotes the specific model: published pricing for this equipment comes largely from aggregator sites rather than distributors.</p>
+
+<h2 id="whole-job-estimate">Whole-job estimate</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th style="text-align: right">Low</th>
+      <th style="text-align: right">High</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Ductwork, straight runs</td>
+      <td style="text-align: right">$3,847</td>
+      <td style="text-align: right">$9,617</td>
+    </tr>
+    <tr>
+      <td>Fittings allowance (25–40% of duct)</td>
+      <td style="text-align: right">$962</td>
+      <td style="text-align: right">$3,847</td>
+    </tr>
+    <tr>
+      <td>Registers, grilles, dampers</td>
+      <td style="text-align: right">$910</td>
+      <td style="text-align: right">$2,880</td>
+    </tr>
+    <tr>
+      <td>Equipment, 4-ton</td>
+      <td style="text-align: right">$5,500</td>
+      <td style="text-align: right">$10,500</td>
+    </tr>
+    <tr>
+      <td>Filtration, UV, humidity</td>
+      <td style="text-align: right">$1,200</td>
+      <td style="text-align: right">$3,000</td>
+    </tr>
+    <tr>
+      <td><strong>Total, pre-incentive</strong></td>
+      <td style="text-align: right"><strong>$12,418</strong></td>
+      <td style="text-align: right"><strong>$29,844</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Centre of mass is around $21,131</strong>, and the upper band is what you get if every constrained thing turns out to be the hard version — duct fished through finished walls rather than run through open joists, the kitchen cabinetry modified rather than worked around, the high-end UV rather than coil lamps. A realistic landing spot sits below the top of the range rather than at it.</p>
+
+<p><strong>Pre-incentive throughout.</strong> Nothing here is netted against a rebate, credit or utility programme, so it can be compared against a quote line for line — and whatever incentives apply come off afterwards rather than being baked into a number nobody can reconcile.</p>
+
+<p>One caveat on the whole table: <strong>the fittings allowance is the weakest number in it.</strong> It is a percentage standing in for a count not yet made, on the one quantity this model explicitly cannot derive. It is also, not coincidentally, the same count that settles the one-unit-versus-two question — so asking for it buys an answer twice.</p>
+
+<h3 id="what-this-is-for-one-air-handler-or-two">What this is for: one air handler or two</h3>
+
+<p>The number that matters is not the total, it is <strong>the delta between one unit and two</strong>. The proposal is a second ducted handler in the <strong>north knee-wall attic</strong>, reached through the wall at the top of the stairs — so it is attic equipment, in a space our own model puts near 133°F on a summer design day. It is argued with on its merits in <a href="/refrhus/ducting-scheme/"><code class="language-plaintext highlighter-rouge">ducting-scheme.md</code></a>.</p>
+
+<p>On cost alone, the delta is a second indoor unit, a second filter, a second condensate path — over a finished ceiling — a second service point reached through a knee-wall hatch, and a second maintenance schedule for as long as the house stands. Against a riser that <strong>has to be built anyway</strong> for the main floor.</p>
+
+<p><strong>But cost is not what decides it, and neither is static pressure alone.</strong> A north knee-wall unit does not reach the south side of those rooms, and the suggested remedy — a duct channel along the office wall — is itself a chase. Ask which registers the second unit can reach <em>before</em> asking whether one unit runs out of static pressure. The fitting counts settle the second question; only a site visit settles the first.</p>
+
+
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <p>
+      The model, the engine and every document here are public.
+      <a href="https://github.com/SiliconSaga/refrhus">Source</a> ·
+      <a href="https://github.com/SiliconSaga/eldr">Eldr</a>
+    </p>
+  </footer>
+
+  <script>
+  (function () {
+    // --- theme -----------------------------------------------------------
+    // The button names the theme it will switch TO, icon and words agreeing:
+    // sitting in dark, it offers "☀ enable light mode".
+    function paintToggle(button, theme) {
+      var toDark = theme !== 'light';
+      button.querySelector('.theme-icon').textContent = toDark ? '☀' : '☽';
+      button.querySelector('.theme-label').textContent =
+        toDark ? 'enable light mode' : 'enable dark mode';
+    }
+
+    window.__refrhusToggleTheme = function (button) {
+      var next = document.documentElement.getAttribute('data-theme') === 'light'
+                 ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('refrhus-theme', next); } catch (e) {}
+      paintToggle(button, next);
+    };
+
+    // Correct the server-rendered label, which cannot know the resolved theme.
+    var toggle = document.getElementById('theme-toggle');
+    if (toggle) paintToggle(toggle, document.documentElement.getAttribute('data-theme'));
+
+    // --- contents --------------------------------------------------------
+    window.__refrhusToggleNav = function (button) {
+      var open = document.querySelector('.site-nav').classList.toggle('open');
+      button.setAttribute('aria-expanded', String(open));
+    };
+
+    // --- heading links -----------------------------------------------------
+    // kramdown already gives every heading an id; this makes it reachable. The
+    // mark is always visible because a phone has no hover to reveal it.
+    document.querySelectorAll('.content h2[id], .content h3[id]').forEach(function (h) {
+      var a = document.createElement('a');
+      a.className = 'heading-link';
+      a.href = '#' + h.id;
+      a.textContent = '#';
+      a.setAttribute('aria-label', 'Link to this section: ' + h.textContent);
+      h.appendChild(a);
+    });
+
+    // Mark the current page in the sidebar. Done client-side so the nav stays a
+    // plain data file rather than needing a per-page front-matter key.
+    var here = window.location.pathname.replace(/\/$/, '');
+    document.querySelectorAll('.site-nav a').forEach(function (a) {
+      if (a.getAttribute('href').replace(/\/$/, '') === here) {
+        a.classList.add('current');
+        a.setAttribute('aria-current', 'page');
+      }
+    });
+  })();
+  </script>
+</body>
+</html>

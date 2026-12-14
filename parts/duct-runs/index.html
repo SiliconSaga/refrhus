@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Duct runs | Refr Hus</title>
+  <meta name="description" content="A 1950s house measured by hand, modelled in Sweet Home 3D, and run through a Manual J load calculation — with the duct design that came out of it.">
+  <link rel="stylesheet" href="/refrhus/assets/css/style.css"><script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('refrhus-theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches
+                            ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (e) {}
+  })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a href="/refrhus/" class="site-title">Refr Hus</a>
+    <div class="header-actions"><button class="theme-toggle" type="button" id="theme-toggle"
+              onclick="window.__refrhusToggleTheme(this)">
+        <span class="theme-icon" aria-hidden="true">&#9728;</span>
+        <span class="theme-label">enable light mode</span>
+      </button>
+      <button class="nav-toggle" type="button" aria-label="Toggle contents"
+              aria-expanded="false" aria-controls="site-nav"
+              onclick="window.__refrhusToggleNav(this)">
+        &#9776;
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="site-nav" id="site-nav" aria-label="Contents">
+  <ul class="nav-list">
+    <li class="nav-item">
+      <a href="/refrhus/">Overview</a>
+    </li>
+    <li class="nav-item">
+      <span class="nav-group">The proposal</span>
+      <ul class="nav-children">
+        <li><a href="/refrhus/ducting-scheme/">Scheme and reasoning</a></li>
+        <li><a href="/refrhus/ducting-register-schedule/">Register schedule</a></li>
+      </ul>
+    </li>
+    <li class="nav-item">
+      <span class="nav-group">Parts and cost</span>
+      <ul class="nav-children">
+        <li><a href="/refrhus/ducting-parts-list/">Parts overview</a></li>
+        <li><a href="/refrhus/parts/duct-runs/">Duct runs</a></li>
+        <li><a href="/refrhus/parts/round-duct-legs/">Round duct, leg by leg</a></li>
+        <li><a href="/refrhus/parts/round-duct-joints/">Round duct, joint by joint</a></li>
+        <li><a href="/refrhus/parts/round-duct-suppliers/">Round duct suppliers</a></li>
+        <li><a href="/refrhus/parts/registers/">Registers and grilles</a></li>
+        <li><a href="/refrhus/parts/cost/">Cost</a></li>
+      </ul>
+    </li>
+    <li class="nav-item">
+      <span class="nav-group">Calculations</span>
+      <ul class="nav-children">
+        <li><a href="/refrhus/hvac/">How the two compare</a></li>
+        <li><a href="/refrhus/hvac/professional-manual-j/">The professional Manual J</a></li>
+        <li><a href="/refrhus/hvac/eldr-report/">Current Eldr run</a></li>
+      </ul>
+    </li>
+    <li class="nav-item">
+      <span class="nav-group">The house as measured</span>
+      <ul class="nav-children">
+        <li><a href="/refrhus/HISTORY/">Construction history</a></li>
+        <li><a href="/refrhus/basement-structure/">Basement structure</a></li>
+        <li><a href="/refrhus/basement-joists/">Basement joists</a></li>
+        <li><a href="/refrhus/basement-measure-sheet/">Basement measurements</a></li>
+        <li><a href="/refrhus/chimney-measure-sheet/">Chimney measurements</a></li>
+        <li><a href="/refrhus/basement-post-details/">Basement post details</a></li>
+      </ul>
+    </li>
+    <li class="nav-item">
+      <span class="nav-group">Appendix</span>
+      <ul class="nav-children">
+        <li><a href="/refrhus/ducting-model-audit/">Model audit</a></li>
+        <li><a href="/refrhus/schematic-hitlist/">Measurement hit-list</a></li>
+        <li><a href="/refrhus/hvac/measurements/">Surface-temperature protocol</a></li>
+        <li><a href="/refrhus/ducting-handover-plan/">How this package is built</a></li>
+        <li><a href="/refrhus/scanning-plan/">3D scanning options</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+    <main class="content">
+      <h1 id="duct-runs">Duct runs</h1>
+
+<p>One row per run, then the straight duct those runs add up to. Part of <a href="/refrhus/ducting-parts-list/">the parts list</a>; generated from the model.</p>
+
+<p>Lengths are centre-line and <strong>do not deduct for fittings</strong>, so they run long at every junction. Bend counts are inferred from segment-to-segment direction changes rather than drawn. Runs marked <em>future</em> are drawn but out of scope, and are excluded from the material totals.</p>
+
+<h2 id="supply-runs">Supply runs</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Run</th>
+      <th>Levels</th>
+      <th style="text-align: center">Segs</th>
+      <th style="text-align: center">Section</th>
+      <th style="text-align: center">Material</th>
+      <th style="text-align: right">Length</th>
+      <th style="text-align: center">Bends</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>North supply branch for kitchen</td>
+      <td>Basement</td>
+      <td style="text-align: center">2</td>
+      <td style="text-align: center">6x8</td>
+      <td style="text-align: center">rect</td>
+      <td style="text-align: right">11.7 ft</td>
+      <td style="text-align: center">1</td>
+    </tr>
+    <tr>
+      <td>North supply branch for living room hallway</td>
+      <td>basement-main-transition</td>
+      <td style="text-align: center">1</td>
+      <td style="text-align: center">5x8</td>
+      <td style="text-align: center">rect</td>
+      <td style="text-align: right">2.0 ft</td>
+      <td style="text-align: center">0</td>
+    </tr>
+    <tr>
+      <td>North supply branch for main bathroom</td>
+      <td>basement-main-transition</td>
+      <td style="text-align: center">1</td>
+      <td style="text-align: center">4x9</td>
+      <td style="text-align: center">rect</td>
+      <td style="text-align: right">1.7 ft</td>
+      <td style="text-align: center">0</td>
+    </tr>
+    <tr>
+      <td>North supply riser for kitchen</td>
+      <td>Basement</td>
+      <td style="text-align: center">1</td>
+      <td style="text-align: center">6x14</td>
+      <td style="text-align: center">rect</td>
+      <td style="text-align: right">2.7 ft</td>
+      <td style="text-align: center">0</td>
+    </tr>
+    <tr>
+      <td>North supply trunk</td>
+      <td>Basement</td>
+      <td style="text-align: center">4</td>
+      <td style="text-align: center">12x12 / 8x8 / 6x10</td>
+      <td style="text-align: center">rect</td>
+      <td style="text-align: right">16.1 ft</td>
+      <td style="text-align: center">3</td>
+    </tr>
+    <tr>
+      <td>SE supply trunk</td>
+      <td>Basement, Main</td>
+      <td style="text-align: center">6</td>
+      <td style="text-align: center">12x16 / 8x18 / 8x10 / 6x10</td>
+      <td style="text-align: center">rect</td>
+      <td style="text-align: right">21.7 ft</td>
+      <td style="text-align: center">3</td>
+    </tr>
+    <tr>
+      <td>SW supply trunk</td>
+      <td>Basement</td>
+      <td style="text-align: center">1</td>
+      <td style="text-align: center">11x16</td>
+      <td style="text-align: center">rect</td>
+      <td style="text-align: right">2.6 ft</td>
+      <td style="text-align: center">0</td>
+    </tr>
+    <tr>
+      <td>Supply branch for little kids room</td>
+      <td>Basement, basement-main-transition</td>
+      <td style="text-align: center">5</td>
+      <td style="text-align: center">8″ round / 8x8 / 8x10 / 4x10</td>
+      <td style="text-align: center">dwspiral / rect</td>
+      <td style="text-align: right">20.3 ft</td>
+      <td style="text-align: center">4</td>
+    </tr>
+    <tr>
+      <td>Supply branch for main bed north</td>
+      <td>Basement</td>
+      <td style="text-align: center">4</td>
+      <td style="text-align: center">6x8 / 6″ round</td>
+      <td style="text-align: center">rect / dwspiral</td>
+      <td style="text-align: right">13.0 ft</td>
+      <td style="text-align: center">3</td>
+    </tr>
+    <tr>
+      <td>Supply branch for main bed west</td>
+      <td>Main</td>
+      <td style="text-align: center">1</td>
+      <td style="text-align: center">6x8</td>
+      <td style="text-align: center">rect</td>
+      <td style="text-align: right">0.9 ft</td>
+      <td style="text-align: center">0</td>
+    </tr>
+    <tr>
+      <td>Supply branch for office east</td>
+      <td>Basement, basement-main-transition</td>
+      <td style="text-align: center">5</td>
+      <td style="text-align: center">6″ round / 8x8 / 4x10</td>
+      <td style="text-align: center">dwspiral / rect</td>
+      <td style="text-align: right">28.0 ft</td>
+      <td style="text-align: center">3</td>
+    </tr>
+    <tr>
+      <td>Supply branch for office west</td>
+      <td>Main</td>
+      <td style="text-align: center">1</td>
+      <td style="text-align: center">6x8</td>
+      <td style="text-align: center">rect</td>
+      <td style="text-align: right">1.2 ft</td>
+      <td style="text-align: center">0</td>
+    </tr>
+    <tr>
+      <td>Supply branch for play room east</td>
+      <td>Basement</td>
+      <td style="text-align: center">2</td>
+      <td style="text-align: center">6″ round / 4x10</td>
+      <td style="text-align: center">dwspiral / rect</td>
+      <td style="text-align: right">14.7 ft</td>
+      <td style="text-align: center">0</td>
+    </tr>
+    <tr>
+      <td>Supply branch for play room south</td>
+      <td>Main, 2nd floor</td>
+      <td style="text-align: center">3</td>
+      <td style="text-align: center">6x8</td>
+      <td style="text-align: center">rect</td>
+      <td style="text-align: right">10.7 ft</td>
+      <td style="text-align: center">2</td>
+    </tr>
+    <tr>
+      <td>Supply branch for west kitchen and west basement</td>
+      <td>Basement</td>
+      <td style="text-align: center">4</td>
+      <td style="text-align: center">8″ round / 4x10</td>
+      <td style="text-align: center">dwspiral / rect</td>
+      <td style="text-align: right">23.0 ft</td>
+      <td style="text-align: center">3</td>
+    </tr>
+    <tr>
+      <td>Supply branch for west living room</td>
+      <td>Basement</td>
+      <td style="text-align: center">2</td>
+      <td style="text-align: center">6″ round / 4x10</td>
+      <td style="text-align: center">dwspiral / rect</td>
+      <td style="text-align: right">8.7 ft</td>
+      <td style="text-align: center">1</td>
+    </tr>
+    <tr>
+      <td>Supply branch for west living room and future mud room</td>
+      <td>Basement</td>
+      <td style="text-align: center">2</td>
+      <td style="text-align: center">8″ round</td>
+      <td style="text-align: center">dwspiral</td>
+      <td style="text-align: right">16.7 ft</td>
+      <td style="text-align: center">1</td>
+    </tr>
+    <tr>
+      <td>Supply plenum</td>
+      <td>Basement</td>
+      <td style="text-align: center">1</td>
+      <td style="text-align: center">12x20</td>
+      <td style="text-align: center">rect</td>
+      <td style="text-align: right">2.0 ft</td>
+      <td style="text-align: center">0</td>
+    </tr>
+    <tr>
+      <td>FUTURE supply branch for mud room <em>(future)</em></td>
+      <td>Basement</td>
+      <td style="text-align: center">3</td>
+      <td style="text-align: center">6″ round</td>
+      <td style="text-align: center">dwspiral</td>
+      <td style="text-align: right">6.5 ft</td>
+      <td style="text-align: center">2</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="return-runs">Return runs</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Run</th>
+      <th>Levels</th>
+      <th style="text-align: center">Segs</th>
+      <th style="text-align: center">Section</th>
+      <th style="text-align: center">Material</th>
+      <th style="text-align: right">Length</th>
+      <th style="text-align: center">Bends</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>North return branch for kitchen</td>
+      <td>Basement</td>
+      <td style="text-align: center">4</td>
+      <td style="text-align: center">6x14</td>
+      <td style="text-align: center">rect</td>
+      <td style="text-align: right">35.7 ft</td>
+      <td style="text-align: center">3</td>
+    </tr>
+    <tr>
+      <td>North return trunk</td>
+      <td>Basement</td>
+      <td style="text-align: center">2</td>
+      <td style="text-align: center">12x24 / 14x18</td>
+      <td style="text-align: center">rect</td>
+      <td style="text-align: right">12.2 ft</td>
+      <td style="text-align: center">1</td>
+    </tr>
+    <tr>
+      <td>Return branch for kids room and basement NE</td>
+      <td>basement-main-transition, Basement, Main</td>
+      <td style="text-align: center">3</td>
+      <td style="text-align: center">6x10 / 8x8</td>
+      <td style="text-align: center">rect</td>
+      <td style="text-align: right">12.5 ft</td>
+      <td style="text-align: center">2</td>
+    </tr>
+    <tr>
+      <td>Return branch for main bedroom</td>
+      <td>basement-main-transition</td>
+      <td style="text-align: center">3</td>
+      <td style="text-align: center">4x8 / 4x10</td>
+      <td style="text-align: center">rect</td>
+      <td style="text-align: right">26.4 ft</td>
+      <td style="text-align: center">2</td>
+    </tr>
+    <tr>
+      <td>Return branch for office</td>
+      <td>2nd floor</td>
+      <td style="text-align: center">2</td>
+      <td style="text-align: center">6x10</td>
+      <td style="text-align: center">rect</td>
+      <td style="text-align: right">11.0 ft</td>
+      <td style="text-align: center">1</td>
+    </tr>
+    <tr>
+      <td>Return branch for play room south</td>
+      <td>2nd floor</td>
+      <td style="text-align: center">2</td>
+      <td style="text-align: center">6x10</td>
+      <td style="text-align: center">rect</td>
+      <td style="text-align: right">20.6 ft</td>
+      <td style="text-align: center">1</td>
+    </tr>
+    <tr>
+      <td>Return riser for kitchen</td>
+      <td>Crawlspace</td>
+      <td style="text-align: center">1</td>
+      <td style="text-align: center">6x10</td>
+      <td style="text-align: center">rect</td>
+      <td style="text-align: right">2.0 ft</td>
+      <td style="text-align: center">0</td>
+    </tr>
+    <tr>
+      <td>SE return trunk</td>
+      <td>Basement, Main</td>
+      <td style="text-align: center">4</td>
+      <td style="text-align: center">9x9</td>
+      <td style="text-align: center">rect</td>
+      <td style="text-align: right">25.2 ft</td>
+      <td style="text-align: center">2</td>
+    </tr>
+    <tr>
+      <td>SW return branch for living room</td>
+      <td>Basement</td>
+      <td style="text-align: center">1</td>
+      <td style="text-align: center">4x12</td>
+      <td style="text-align: center">rect</td>
+      <td style="text-align: right">1.8 ft</td>
+      <td style="text-align: center">0</td>
+    </tr>
+    <tr>
+      <td>SW return trunk</td>
+      <td>Basement</td>
+      <td style="text-align: center">2</td>
+      <td style="text-align: center">8x9 / 8″ round</td>
+      <td style="text-align: center">rect / dwspiral</td>
+      <td style="text-align: right">19.9 ft</td>
+      <td style="text-align: center">1</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="materials-summary">Materials summary</h2>
+
+<p>Future runs excluded. Round sizes are <strong>airway</strong> — confirm whether a supplier quotes inner or outer diameter on double-wall before ordering, because getting it backwards costs two inches of diameter on every round run at once.</p>
+
+<p><strong>An <code class="language-plaintext highlighter-rouge">oval</code> section is the box it must fit inside, not its airway.</strong> A flat oval turns each corner into a semicircular end, so a run listed 14x18 carries about 210 in² against the 252 the two numbers multiply to — roughly 20% less on every oval run here. The box is what is printed because the box is what has to clear the framing; size the airflow off the airway.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Section</th>
+      <th>Material</th>
+      <th style="text-align: right">Linear feet</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>8″ round</td>
+      <td>dwspiral</td>
+      <td style="text-align: right">65.5</td>
+    </tr>
+    <tr>
+      <td>6x10</td>
+      <td>rect</td>
+      <td style="text-align: right">47.5</td>
+    </tr>
+    <tr>
+      <td>6x14</td>
+      <td>rect</td>
+      <td style="text-align: right">38.3</td>
+    </tr>
+    <tr>
+      <td>6″ round</td>
+      <td>dwspiral</td>
+      <td style="text-align: right">34.4</td>
+    </tr>
+    <tr>
+      <td>4x10</td>
+      <td>rect</td>
+      <td style="text-align: right">28.8</td>
+    </tr>
+    <tr>
+      <td>6x8</td>
+      <td>rect</td>
+      <td style="text-align: right">27.2</td>
+    </tr>
+    <tr>
+      <td>9x9</td>
+      <td>rect</td>
+      <td style="text-align: right">25.2</td>
+    </tr>
+    <tr>
+      <td>4x8</td>
+      <td>rect</td>
+      <td style="text-align: right">24.4</td>
+    </tr>
+    <tr>
+      <td>8x8</td>
+      <td>rect</td>
+      <td style="text-align: right">18.0</td>
+    </tr>
+    <tr>
+      <td>8x10</td>
+      <td>rect</td>
+      <td style="text-align: right">14.1</td>
+    </tr>
+    <tr>
+      <td>14x18</td>
+      <td>rect</td>
+      <td style="text-align: right">6.8</td>
+    </tr>
+    <tr>
+      <td>8x18</td>
+      <td>rect</td>
+      <td style="text-align: right">6.0</td>
+    </tr>
+    <tr>
+      <td>12x24</td>
+      <td>rect</td>
+      <td style="text-align: right">5.3</td>
+    </tr>
+    <tr>
+      <td>8x9</td>
+      <td>rect</td>
+      <td style="text-align: right">4.5</td>
+    </tr>
+    <tr>
+      <td>12x12</td>
+      <td>rect</td>
+      <td style="text-align: right">4.4</td>
+    </tr>
+    <tr>
+      <td>12x16</td>
+      <td>rect</td>
+      <td style="text-align: right">4.0</td>
+    </tr>
+    <tr>
+      <td>11x16</td>
+      <td>rect</td>
+      <td style="text-align: right">2.6</td>
+    </tr>
+    <tr>
+      <td>12x20</td>
+      <td>rect</td>
+      <td style="text-align: right">2.0</td>
+    </tr>
+    <tr>
+      <td>5x8</td>
+      <td>rect</td>
+      <td style="text-align: right">2.0</td>
+    </tr>
+    <tr>
+      <td>4x12</td>
+      <td>rect</td>
+      <td style="text-align: right">1.8</td>
+    </tr>
+    <tr>
+      <td>4x9</td>
+      <td>rect</td>
+      <td style="text-align: right">1.7</td>
+    </tr>
+    <tr>
+      <td><strong>Total</strong></td>
+      <td> </td>
+      <td style="text-align: right"><strong>364.7</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <p>
+      The model, the engine and every document here are public.
+      <a href="https://github.com/SiliconSaga/refrhus">Source</a> ·
+      <a href="https://github.com/SiliconSaga/eldr">Eldr</a>
+    </p>
+  </footer>
+
+  <script>
+  (function () {
+    // --- theme -----------------------------------------------------------
+    // The button names the theme it will switch TO, icon and words agreeing:
+    // sitting in dark, it offers "☀ enable light mode".
+    function paintToggle(button, theme) {
+      var toDark = theme !== 'light';
+      button.querySelector('.theme-icon').textContent = toDark ? '☀' : '☽';
+      button.querySelector('.theme-label').textContent =
+        toDark ? 'enable light mode' : 'enable dark mode';
+    }
+
+    window.__refrhusToggleTheme = function (button) {
+      var next = document.documentElement.getAttribute('data-theme') === 'light'
+                 ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('refrhus-theme', next); } catch (e) {}
+      paintToggle(button, next);
+    };
+
+    // Correct the server-rendered label, which cannot know the resolved theme.
+    var toggle = document.getElementById('theme-toggle');
+    if (toggle) paintToggle(toggle, document.documentElement.getAttribute('data-theme'));
+
+    // --- contents --------------------------------------------------------
+    window.__refrhusToggleNav = function (button) {
+      var open = document.querySelector('.site-nav').classList.toggle('open');
+      button.setAttribute('aria-expanded', String(open));
+    };
+
+    // --- heading links -----------------------------------------------------
+    // kramdown already gives every heading an id; this makes it reachable. The
+    // mark is always visible because a phone has no hover to reveal it.
+    document.querySelectorAll('.content h2[id], .content h3[id]').forEach(function (h) {
+      var a = document.createElement('a');
+      a.className = 'heading-link';
+      a.href = '#' + h.id;
+      a.textContent = '#';
+      a.setAttribute('aria-label', 'Link to this section: ' + h.textContent);
+      h.appendChild(a);
+    });
+
+    // Mark the current page in the sidebar. Done client-side so the nav stays a
+    // plain data file rather than needing a per-page front-matter key.
+    var here = window.location.pathname.replace(/\/$/, '');
+    document.querySelectorAll('.site-nav a').forEach(function (a) {
+      if (a.getAttribute('href').replace(/\/$/, '') === here) {
+        a.classList.add('current');
+        a.setAttribute('aria-current', 'page');
+      }
+    });
+  })();
+  </script>
+</body>
+</html>

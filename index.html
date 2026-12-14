@@ -43,7 +43,18 @@
       <ul class="nav-children">
         <li><a href="/refrhus/ducting-scheme/">Scheme and reasoning</a></li>
         <li><a href="/refrhus/ducting-register-schedule/">Register schedule</a></li>
-        <li><a href="/refrhus/ducting-parts-list/">Parts list and cost</a></li>
+      </ul>
+    </li>
+    <li class="nav-item">
+      <span class="nav-group">Parts and cost</span>
+      <ul class="nav-children">
+        <li><a href="/refrhus/ducting-parts-list/">Parts overview</a></li>
+        <li><a href="/refrhus/parts/duct-runs/">Duct runs</a></li>
+        <li><a href="/refrhus/parts/round-duct-legs/">Round duct, leg by leg</a></li>
+        <li><a href="/refrhus/parts/round-duct-joints/">Round duct, joint by joint</a></li>
+        <li><a href="/refrhus/parts/round-duct-suppliers/">Round duct suppliers</a></li>
+        <li><a href="/refrhus/parts/registers/">Registers and grilles</a></li>
+        <li><a href="/refrhus/parts/cost/">Cost</a></li>
       </ul>
     </li>
     <li class="nav-item">
@@ -130,7 +141,11 @@
   <tbody>
     <tr>
       <td><strong>The proposal</strong></td>
-      <td>What changing the ductwork would involve, and what it would cost — the <a href="/refrhus/ducting-scheme/">scheme</a>, the <a href="/refrhus/ducting-register-schedule/">register schedule</a>, the <a href="/refrhus/ducting-parts-list/">parts list</a></td>
+      <td>What changing the ductwork would involve — the <a href="/refrhus/ducting-scheme/">scheme</a> and the <a href="/refrhus/ducting-register-schedule/">register schedule</a></td>
+    </tr>
+    <tr>
+      <td><strong>Parts and cost</strong></td>
+      <td>What it takes and what it would cost, one short page per table — start at the <a href="/refrhus/ducting-parts-list/">parts overview</a></td>
     </tr>
     <tr>
       <td><strong>Calculations</strong></td>
@@ -147,7 +162,7 @@
   </tbody>
 </table>
 
-<p>An HVAC company probably wants <strong>The proposal</strong> and little else. The <strong>Calculations</strong> are there for anyone who would rather check the numbers than take them.</p>
+<p>An HVAC company probably wants <strong>The proposal</strong> and <strong>Parts and cost</strong>, and little else. The <strong>Calculations</strong> are there for anyone who would rather check the numbers than take them.</p>
 
 <h2 id="load-and-equipment">Load and equipment</h2>
 
@@ -189,15 +204,15 @@
     </tr>
     <tr>
       <td>Duct, straight runs</td>
-      <td style="text-align: right">344 ft across 29 live runs</td>
+      <td style="text-align: right">365 ft across 28 live runs</td>
     </tr>
     <tr>
       <td>Registers and grilles</td>
-      <td style="text-align: right">25</td>
+      <td style="text-align: right">23 in scope</td>
     </tr>
     <tr>
       <td>Whole job, pre-incentive</td>
-      <td style="text-align: right"><strong>$12,200–29,200</strong></td>
+      <td style="text-align: right"><strong>$12,400–29,800</strong></td>
     </tr>
   </tbody>
 </table>
@@ -327,6 +342,18 @@
       var open = document.querySelector('.site-nav').classList.toggle('open');
       button.setAttribute('aria-expanded', String(open));
     };
+
+    // --- heading links -----------------------------------------------------
+    // kramdown already gives every heading an id; this makes it reachable. The
+    // mark is always visible because a phone has no hover to reveal it.
+    document.querySelectorAll('.content h2[id], .content h3[id]').forEach(function (h) {
+      var a = document.createElement('a');
+      a.className = 'heading-link';
+      a.href = '#' + h.id;
+      a.textContent = '#';
+      a.setAttribute('aria-label', 'Link to this section: ' + h.textContent);
+      h.appendChild(a);
+    });
 
     // Mark the current page in the sidebar. Done client-side so the nav stays a
     // plain data file rather than needing a per-page front-matter key.

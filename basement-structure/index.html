@@ -43,7 +43,18 @@
       <ul class="nav-children">
         <li><a href="/refrhus/ducting-scheme/">Scheme and reasoning</a></li>
         <li><a href="/refrhus/ducting-register-schedule/">Register schedule</a></li>
-        <li><a href="/refrhus/ducting-parts-list/">Parts list and cost</a></li>
+      </ul>
+    </li>
+    <li class="nav-item">
+      <span class="nav-group">Parts and cost</span>
+      <ul class="nav-children">
+        <li><a href="/refrhus/ducting-parts-list/">Parts overview</a></li>
+        <li><a href="/refrhus/parts/duct-runs/">Duct runs</a></li>
+        <li><a href="/refrhus/parts/round-duct-legs/">Round duct, leg by leg</a></li>
+        <li><a href="/refrhus/parts/round-duct-joints/">Round duct, joint by joint</a></li>
+        <li><a href="/refrhus/parts/round-duct-suppliers/">Round duct suppliers</a></li>
+        <li><a href="/refrhus/parts/registers/">Registers and grilles</a></li>
+        <li><a href="/refrhus/parts/cost/">Cost</a></li>
       </ul>
     </li>
     <li class="nav-item">
@@ -215,6 +226,18 @@ south-extension footprint + the single AC duct route until scanned.</li>
       var open = document.querySelector('.site-nav').classList.toggle('open');
       button.setAttribute('aria-expanded', String(open));
     };
+
+    // --- heading links -----------------------------------------------------
+    // kramdown already gives every heading an id; this makes it reachable. The
+    // mark is always visible because a phone has no hover to reveal it.
+    document.querySelectorAll('.content h2[id], .content h3[id]').forEach(function (h) {
+      var a = document.createElement('a');
+      a.className = 'heading-link';
+      a.href = '#' + h.id;
+      a.textContent = '#';
+      a.setAttribute('aria-label', 'Link to this section: ' + h.textContent);
+      h.appendChild(a);
+    });
 
     // Mark the current page in the sidebar. Done client-side so the nav stays a
     // plain data file rather than needing a per-page front-matter key.

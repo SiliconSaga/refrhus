@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Round duct, leg by leg | Refr Hus</title>
+  <meta name="description" content="A 1950s house measured by hand, modelled in Sweet Home 3D, and run through a Manual J load calculation — with the duct design that came out of it.">
+  <link rel="stylesheet" href="/refrhus/assets/css/style.css"><script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('refrhus-theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches
+                            ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (e) {}
+  })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a href="/refrhus/" class="site-title">Refr Hus</a>
+    <div class="header-actions"><button class="theme-toggle" type="button" id="theme-toggle"
+              onclick="window.__refrhusToggleTheme(this)">
+        <span class="theme-icon" aria-hidden="true">&#9728;</span>
+        <span class="theme-label">enable light mode</span>
+      </button>
+      <button class="nav-toggle" type="button" aria-label="Toggle contents"
+              aria-expanded="false" aria-controls="site-nav"
+              onclick="window.__refrhusToggleNav(this)">
+        &#9776;
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="site-nav" id="site-nav" aria-label="Contents">
+  <ul class="nav-list">
+    <li class="nav-item">
+      <a href="/refrhus/">Overview</a>
+    </li>
+    <li class="nav-item">
+      <span class="nav-group">The proposal</span>
+      <ul class="nav-children">
+        <li><a href="/refrhus/ducting-scheme/">Scheme and reasoning</a></li>
+        <li><a href="/refrhus/ducting-register-schedule/">Register schedule</a></li>
+      </ul>
+    </li>
+    <li class="nav-item">
+      <span class="nav-group">Parts and cost</span>
+      <ul class="nav-children">
+        <li><a href="/refrhus/ducting-parts-list/">Parts overview</a></li>
+        <li><a href="/refrhus/parts/duct-runs/">Duct runs</a></li>
+        <li><a href="/refrhus/parts/round-duct-legs/">Round duct, leg by leg</a></li>
+        <li><a href="/refrhus/parts/round-duct-joints/">Round duct, joint by joint</a></li>
+        <li><a href="/refrhus/parts/round-duct-suppliers/">Round duct suppliers</a></li>
+        <li><a href="/refrhus/parts/registers/">Registers and grilles</a></li>
+        <li><a href="/refrhus/parts/cost/">Cost</a></li>
+      </ul>
+    </li>
+    <li class="nav-item">
+      <span class="nav-group">Calculations</span>
+      <ul class="nav-children">
+        <li><a href="/refrhus/hvac/">How the two compare</a></li>
+        <li><a href="/refrhus/hvac/professional-manual-j/">The professional Manual J</a></li>
+        <li><a href="/refrhus/hvac/eldr-report/">Current Eldr run</a></li>
+      </ul>
+    </li>
+    <li class="nav-item">
+      <span class="nav-group">The house as measured</span>
+      <ul class="nav-children">
+        <li><a href="/refrhus/HISTORY/">Construction history</a></li>
+        <li><a href="/refrhus/basement-structure/">Basement structure</a></li>
+        <li><a href="/refrhus/basement-joists/">Basement joists</a></li>
+        <li><a href="/refrhus/basement-measure-sheet/">Basement measurements</a></li>
+        <li><a href="/refrhus/chimney-measure-sheet/">Chimney measurements</a></li>
+        <li><a href="/refrhus/basement-post-details/">Basement post details</a></li>
+      </ul>
+    </li>
+    <li class="nav-item">
+      <span class="nav-group">Appendix</span>
+      <ul class="nav-children">
+        <li><a href="/refrhus/ducting-model-audit/">Model audit</a></li>
+        <li><a href="/refrhus/schematic-hitlist/">Measurement hit-list</a></li>
+        <li><a href="/refrhus/hvac/measurements/">Surface-temperature protocol</a></li>
+        <li><a href="/refrhus/ducting-handover-plan/">How this package is built</a></li>
+        <li><a href="/refrhus/scanning-plan/">3D scanning options</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+    <main class="content">
+      <h1 id="round-duct-leg-by-leg">Round duct, leg by leg</h1>
+
+<p><strong>Working plan as of December 2026: every round leg is being ordered as plain single-wall spiral</strong>, because the double-wall order would run to multiple weeks. The <code class="language-plaintext highlighter-rouge">dwspiral</code> labels in this parts list are the design intent and are deliberately left as they are while sizes are still moving. One consequence comes with that plan: a plain supply run through the basement carries roughly 55°F air in cooling and <a href="/refrhus/ducting-handover-plan/#when-insulation-is-required">will sweat unless it is wrapped</a>, so external wrap on the supply legs is part of the same decision. The return legs need nothing.</p>
+
+<p>One row per drawn piece, because the shop makes each one to order. <strong>Diameter is airway</strong> — the inside of the inner wall — and every length is the drawn centre-line length <strong>rounded up to the whole inch</strong>, which still runs through the elbows at each end. Have whoever supplies the fittings take off their allowance before these become cut lengths; ordered as printed, each piece arrives long and is trimmed on site.</p>
+
+<p><strong>This is two orders, not one.</strong> Supply legs need double-wall against condensation and are the custom order. Return legs carry room-temperature air and never sweat, so those marked <em>(can be uninsulated)</em> can be plain single-wall spiral, bought separately and sooner. Legs marked <em>(could defer install)</em> belong to a <em>FUTURE</em> run for a space not yet built; they are listed so they can be made in the same custom order and hung later. <em>Leg</em> is the segment’s number within its run, as in the object’s name in the model.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: center">Dia.</th>
+      <th>Run</th>
+      <th style="text-align: center">Leg</th>
+      <th style="text-align: center">Side</th>
+      <th style="text-align: center">Lie</th>
+      <th style="text-align: right">Length</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: center">8″</td>
+      <td>SW return trunk (can be uninsulated)</td>
+      <td style="text-align: center">2</td>
+      <td style="text-align: center">return</td>
+      <td style="text-align: center">horizontal</td>
+      <td style="text-align: right">15′ 4″</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">8″</td>
+      <td>Supply branch for little kids room</td>
+      <td style="text-align: center">1</td>
+      <td style="text-align: center">supply</td>
+      <td style="text-align: center">horizontal</td>
+      <td style="text-align: right">3′ 6″</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">8″</td>
+      <td>Supply branch for little kids room</td>
+      <td style="text-align: center">2</td>
+      <td style="text-align: center">supply</td>
+      <td style="text-align: center">horizontal</td>
+      <td style="text-align: right">9′ 0″</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">8″</td>
+      <td>Supply branch for west kitchen and west basement</td>
+      <td style="text-align: center">1</td>
+      <td style="text-align: center">supply</td>
+      <td style="text-align: center">vertical</td>
+      <td style="text-align: right">4′ 8″</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">8″</td>
+      <td>Supply branch for west kitchen and west basement</td>
+      <td style="text-align: center">2</td>
+      <td style="text-align: center">supply</td>
+      <td style="text-align: center">horizontal</td>
+      <td style="text-align: right">10′ 0″</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">8″</td>
+      <td>Supply branch for west kitchen and west basement</td>
+      <td style="text-align: center">3</td>
+      <td style="text-align: center">supply</td>
+      <td style="text-align: center">horizontal</td>
+      <td style="text-align: right">6′ 4″</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">8″</td>
+      <td>Supply branch for west living room and future mud room</td>
+      <td style="text-align: center">1</td>
+      <td style="text-align: center">supply</td>
+      <td style="text-align: center">vertical</td>
+      <td style="text-align: right">4′ 8″</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">8″</td>
+      <td>Supply branch for west living room and future mud room</td>
+      <td style="text-align: center">2</td>
+      <td style="text-align: center">supply</td>
+      <td style="text-align: center">horizontal</td>
+      <td style="text-align: right">12′ 0″</td>
+    </tr>
+    <tr>
+      <td style="text-align: center"><strong>8″</strong></td>
+      <td><strong>8 pieces</strong></td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: right"><strong>65′ 6″</strong></td>
+    </tr>
+    <tr>
+      <td style="text-align: center">6″</td>
+      <td>Supply branch for main bed north</td>
+      <td style="text-align: center">1</td>
+      <td style="text-align: center">supply</td>
+      <td style="text-align: center">horizontal</td>
+      <td style="text-align: right">1′ 0″</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">6″</td>
+      <td>Supply branch for main bed north</td>
+      <td style="text-align: center">2</td>
+      <td style="text-align: center">supply</td>
+      <td style="text-align: center">horizontal</td>
+      <td style="text-align: right">3′ 4″</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">6″</td>
+      <td>Supply branch for main bed north</td>
+      <td style="text-align: center">3</td>
+      <td style="text-align: center">supply</td>
+      <td style="text-align: center">horizontal</td>
+      <td style="text-align: right">5′ 10″</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">6″</td>
+      <td>Supply branch for office east</td>
+      <td style="text-align: center">1</td>
+      <td style="text-align: center">supply</td>
+      <td style="text-align: center">horizontal</td>
+      <td style="text-align: right">3′ 4″</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">6″</td>
+      <td>Supply branch for office east</td>
+      <td style="text-align: center">2</td>
+      <td style="text-align: center">supply</td>
+      <td style="text-align: center">horizontal</td>
+      <td style="text-align: right">10′ 7″</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">6″</td>
+      <td>Supply branch for play room east</td>
+      <td style="text-align: center">1</td>
+      <td style="text-align: center">supply</td>
+      <td style="text-align: center">sloped</td>
+      <td style="text-align: right">3′ 8″</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">6″</td>
+      <td>Supply branch for west living room</td>
+      <td style="text-align: center">1</td>
+      <td style="text-align: center">supply</td>
+      <td style="text-align: center">horizontal</td>
+      <td style="text-align: right">6′ 8″</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">6″</td>
+      <td>FUTURE supply branch for mud room (could defer install)</td>
+      <td style="text-align: center">1</td>
+      <td style="text-align: center">supply</td>
+      <td style="text-align: center">horizontal</td>
+      <td style="text-align: right">2′ 6″</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">6″</td>
+      <td>FUTURE supply branch for mud room (could defer install)</td>
+      <td style="text-align: center">2</td>
+      <td style="text-align: center">supply</td>
+      <td style="text-align: center">horizontal</td>
+      <td style="text-align: right">2′ 6″</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">6″</td>
+      <td>FUTURE supply branch for mud room (could defer install)</td>
+      <td style="text-align: center">3</td>
+      <td style="text-align: center">supply</td>
+      <td style="text-align: center">horizontal</td>
+      <td style="text-align: right">1′ 6″</td>
+    </tr>
+    <tr>
+      <td style="text-align: center"><strong>6″</strong></td>
+      <td><strong>10 pieces</strong></td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: center"> </td>
+      <td style="text-align: right"><strong>40′ 11″</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>18 pieces, 106′ 5″ in all. 1 piece (15′ 4″) are return legs that can be plain spiral, leaving 17 pieces (91′ 1″) of double-wall. 3 pieces (6′ 6″) are future legs, which <a href="/refrhus/parts/duct-runs/#materials-summary">the materials summary</a> and <a href="/refrhus/parts/cost/">the cost figures</a> leave out. Rounding up and those future legs are why the subtotals here run a little higher than the summary’s. The longest piece is 15′ 4″, so nothing approaches a 20 ft fabrication limit or needs a field joint mid-leg.</p>
+
+
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <p>
+      The model, the engine and every document here are public.
+      <a href="https://github.com/SiliconSaga/refrhus">Source</a> ·
+      <a href="https://github.com/SiliconSaga/eldr">Eldr</a>
+    </p>
+  </footer>
+
+  <script>
+  (function () {
+    // --- theme -----------------------------------------------------------
+    // The button names the theme it will switch TO, icon and words agreeing:
+    // sitting in dark, it offers "☀ enable light mode".
+    function paintToggle(button, theme) {
+      var toDark = theme !== 'light';
+      button.querySelector('.theme-icon').textContent = toDark ? '☀' : '☽';
+      button.querySelector('.theme-label').textContent =
+        toDark ? 'enable light mode' : 'enable dark mode';
+    }
+
+    window.__refrhusToggleTheme = function (button) {
+      var next = document.documentElement.getAttribute('data-theme') === 'light'
+                 ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('refrhus-theme', next); } catch (e) {}
+      paintToggle(button, next);
+    };
+
+    // Correct the server-rendered label, which cannot know the resolved theme.
+    var toggle = document.getElementById('theme-toggle');
+    if (toggle) paintToggle(toggle, document.documentElement.getAttribute('data-theme'));
+
+    // --- contents --------------------------------------------------------
+    window.__refrhusToggleNav = function (button) {
+      var open = document.querySelector('.site-nav').classList.toggle('open');
+      button.setAttribute('aria-expanded', String(open));
+    };
+
+    // --- heading links -----------------------------------------------------
+    // kramdown already gives every heading an id; this makes it reachable. The
+    // mark is always visible because a phone has no hover to reveal it.
+    document.querySelectorAll('.content h2[id], .content h3[id]').forEach(function (h) {
+      var a = document.createElement('a');
+      a.className = 'heading-link';
+      a.href = '#' + h.id;
+      a.textContent = '#';
+      a.setAttribute('aria-label', 'Link to this section: ' + h.textContent);
+      h.appendChild(a);
+    });
+
+    // Mark the current page in the sidebar. Done client-side so the nav stays a
+    // plain data file rather than needing a per-page front-matter key.
+    var here = window.location.pathname.replace(/\/$/, '');
+    document.querySelectorAll('.site-nav a').forEach(function (a) {
+      if (a.getAttribute('href').replace(/\/$/, '') === here) {
+        a.classList.add('current');
+        a.setAttribute('aria-current', 'page');
+      }
+    });
+  })();
+  </script>
+</body>
+</html>
