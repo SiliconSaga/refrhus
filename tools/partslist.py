@@ -39,6 +39,9 @@ def page(name):
     w = PAGES[name].append
 
 
+INDEX = os.path.basename(OUT)  # what the sub-pages link back to
+
+
 def IN(cm):
     """Sweet Home 3D stores every length in centimetres; this house thinks in inches."""
     return cm / 2.54
@@ -168,7 +171,7 @@ page(f"{SUB}/duct-runs.md")
 w("# Duct runs")
 w("")
 w("One row per run, then the straight duct those runs add up to. Part of "
-  "[the parts list](../ducting-parts-list.md); generated from the model.")
+  f"[the parts list](../{INDEX}); generated from the model.")
 w("")
 w("Lengths are centre-line and **do not deduct for fittings**, so they run long at every "
   "junction. Bend counts are inferred from segment-to-segment direction changes rather "
@@ -213,7 +216,7 @@ page(f"{SUB}/registers.md")
 w("# Registers and grilles")
 w("")
 w("Every register and grille face drawn in the model. Part of "
-  "[the parts list](../ducting-parts-list.md); sizes are argued in "
+  f"[the parts list](../{INDEX}); sizes are argued in "
   "[the register schedule](../ducting-register-schedule.md).")
 w("")
 w("| Register | Level | Face | Style |")

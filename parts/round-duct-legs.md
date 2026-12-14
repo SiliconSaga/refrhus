@@ -17,9 +17,9 @@ One row per drawn piece, because the shop makes each one to order. **Diameter is
 | 8″ | Supply branch for west living room and future mud room | 1 | supply | vertical | 4′ 8″ |
 | 8″ | Supply branch for west living room and future mud room | 2 | supply | horizontal | 12′ 0″ |
 | **8″** | **8 pieces** | | | | **65′ 6″** |
-| 6″ | Supply branch for main bed north and basement east | 1 | supply | horizontal | 1′ 0″ |
-| 6″ | Supply branch for main bed north and basement east | 2 | supply | horizontal | 3′ 4″ |
-| 6″ | Supply branch for main bed north and basement east | 3 | supply | horizontal | 5′ 10″ |
+| 6″ | Supply branch for main bed north | 1 | supply | horizontal | 1′ 0″ |
+| 6″ | Supply branch for main bed north | 2 | supply | horizontal | 3′ 4″ |
+| 6″ | Supply branch for main bed north | 3 | supply | horizontal | 5′ 10″ |
 | 6″ | Supply branch for office east | 1 | supply | horizontal | 3′ 4″ |
 | 6″ | Supply branch for office east | 2 | supply | horizontal | 10′ 7″ |
 | 6″ | Supply branch for play room east | 1 | supply | sloped | 3′ 8″ |

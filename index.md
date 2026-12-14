@@ -44,9 +44,9 @@ An HVAC company probably wants **The proposal** and **Parts and cost**, and litt
 | Manual S on the current model | 3.4 tons |
 | **Size to quote** | **4.0 tons** |
 | Existing unit | 4.0 tons |
-| Duct, straight runs | 344 ft across 29 live runs |
-| Registers and grilles | 25 |
-| Whole job, pre-incentive | **$12,200–29,200** |
+| Duct, straight runs | 365 ft across 28 live runs |
+| Registers and grilles | 23 in scope |
+| Whole job, pre-incentive | **$12,400–29,800** |
 
 Design temperatures come from the Newark, NJ station.
 

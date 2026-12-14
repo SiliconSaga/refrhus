@@ -7,8 +7,8 @@ Where two round legs of the same run meet, and the angle the duct turns through 
 | Run | Joint | Dia. | From | To | Turn |
 |---|:-:|:-:|:-:|:-:|---:|
 | Supply branch for little kids room | 1 → 2 | 8″ | horizontal | horizontal | 45° |
-| Supply branch for main bed north and basement east | 1 → 2 | 6″ | horizontal | horizontal | 45° |
-| Supply branch for main bed north and basement east | 2 → 3 | 6″ | horizontal | horizontal | 45° |
+| Supply branch for main bed north | 1 → 2 | 6″ | horizontal | horizontal | 45° |
+| Supply branch for main bed north | 2 → 3 | 6″ | horizontal | horizontal | 45° |
 | Supply branch for office east | 1 → 2 | 6″ | horizontal | horizontal | 45° |
 | Supply branch for west kitchen and west basement | 1 → 2 | 8″ | vertical | horizontal | 90° |
 | Supply branch for west kitchen and west basement | 2 → 3 | 8″ | horizontal | horizontal | 90° |

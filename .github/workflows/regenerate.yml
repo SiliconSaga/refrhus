@@ -65,7 +65,11 @@ jobs:
       - name: Regenerate the parts list
         env:
           PYTHONPATH: ${{ github.workspace }}/.eldr
-        run: python tools/partslist.py
+        # Clear first: the generator does not delete a page it stopped writing,
+        # and the checkout still has the old one.
+        run: |
+          rm -rf parts
+          python tools/partslist.py
 
       - uses: actions/upload-artifact@v4
         with:

@@ -8,9 +8,9 @@
 | Rectangular and oval, fabricated | 265 ft | $2,648 | $6,620 |
 | Supply registers | 14 | $210 | $840 |
 | Return grilles | 9 | $225 | $900 |
-| Balancing dampers | 20 | $500 | $1,200 |
+| Balancing dampers | 19 | $475 | $1,140 |
 | Duct only | | $3,847 | $9,617 |
-| **Subtotal — duct, trim and dampers** | | **$4,782** | **$12,557** |
+| **Subtotal — duct, trim and dampers** | | **$4,757** | **$12,497** |
 
 **All figures are pre-incentive.** No rebate, tax credit or utility programme is netted off anywhere in this document. Incentives change by year, by model and by jurisdiction, and a quote that quietly assumes one is a quote that cannot be compared against another.
 
@@ -59,12 +59,12 @@ The Bosch IDS Ultra is the candidate on file. Treat both rows as placeholders un
 |---|---:|---:|
 | Ductwork, straight runs | $3,847 | $9,617 |
 | Fittings allowance (25–40% of duct) | $962 | $3,847 |
-| Registers, grilles, dampers | $935 | $2,940 |
+| Registers, grilles, dampers | $910 | $2,880 |
 | Equipment, 4-ton | $5,500 | $10,500 |
 | Filtration, UV, humidity | $1,200 | $3,000 |
-| **Total, pre-incentive** | **$12,443** | **$29,904** |
+| **Total, pre-incentive** | **$12,418** | **$29,844** |
 
-**Centre of mass is around $21,174**, and the upper band is what you get if every constrained thing turns out to be the hard version — duct fished through finished walls rather than run through open joists, the kitchen cabinetry modified rather than worked around, the high-end UV rather than coil lamps. A realistic landing spot sits below the top of the range rather than at it.
+**Centre of mass is around $21,131**, and the upper band is what you get if every constrained thing turns out to be the hard version — duct fished through finished walls rather than run through open joists, the kitchen cabinetry modified rather than worked around, the high-end UV rather than coil lamps. A realistic landing spot sits below the top of the range rather than at it.
 
 **Pre-incentive throughout.** Nothing here is netted against a rebate, credit or utility programme, so it can be compared against a quote line for line — and whatever incentives apply come off afterwards rather than being baked into a number nobody can reconcile.
 
